@@ -12,12 +12,12 @@
 import argocd from '~/assets/extras/argocd.png';
 import certmanager from '~/assets/extras/certmanager.png';
 import cnpg from '~/assets/extras/cnpg.png';
-import jvm from '~/assets/extras/jvm.png';
 import kubeadjust from '~/assets/extras/kubeadjust.png';
 import kubecron from '~/assets/extras/kubecron.png';
 import netinspect from '~/assets/extras/netinspect.png';
 import pending from '~/assets/extras/pending.png';
 import redis from '~/assets/extras/redis.png';
+import runtime from '~/assets/extras/runtime.png';
 import security from '~/assets/extras/security.png';
 
 export interface Extra {
@@ -42,7 +42,7 @@ export const extras: Extra[] = [
   { id: 'pending', name: 'Pod Debugging', line: 'Why a pod waits, and the closest node.', image: pending },
   { id: 'netinspect', name: 'Network Inspector', line: 'Would one pod reach another? Read from the rules.', image: netinspect },
   { id: 'kubecron', name: 'Kube Cron', line: 'Does each CronJob run when it should?', image: kubecron },
-  { id: 'jvm', name: 'JVM Inspector', line: 'How close each Java heap is to its limit.', image: jvm },
+  { id: 'runtime', name: 'Runtime Inspector', line: 'Java, Go, Node.js and Python, inspected on a click.', image: runtime },
   { id: 'cnpg', name: 'Postgres (CNPG)', line: 'Primary, replicas, failovers and backups.', image: cnpg },
   { id: 'redis', name: 'Redis viewer', line: 'Keys, values and memory, read-only.', image: redis },
 ];
