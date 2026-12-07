@@ -1,0 +1,59 @@
+---
+/**
+ * The latest release's news: one card per changelog entry it names, under the
+ * captures and above the features. `whatsNew` in `landing.ts` holds the copy.
+ */
+import Icon from '../Icon.astro';
+import { whatsNew } from '~/config/landing';
+
+const tones = {
+  primary: { icon: 'text-primary bg-primary/10', dot: 'bg-primary/70', border: 'hover:border-primary/50' },
+  secondary: { icon: 'text-secondary bg-secondary/10', dot: 'bg-secondary/70', border: 'hover:border-secondary/50' },
+  tertiary: { icon: 'text-tertiary bg-tertiary/10', dot: 'bg-tertiary/70', border: 'hover:border-tertiary/50' },
+} as const;
+---
+
+<section id="whats-new" class="mx-auto max-w-6xl scroll-mt-24 px-6 py-12">
+  <h2 class="flex items-center justify-center gap-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+    {whatsNew.title}
+    <span class="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-primary">
+      v{whatsNew.version}
+    </span>
+  </h2>
+
+  <ul class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+    {
+      whatsNew.items.map((item) => {
+        const tone = tones[item.tone];
+        return (
+          <li
+            class:list={[
+              'flex flex-col rounded-xl border border-outline-variant/80 bg-surface-container-low p-5 transition-colors',
+              tone.border,
+            ]}
+          >
+            <div class="mb-4 flex items-center justify-between">
+              <span class:list={['flex h-10 w-10 items-center justify-center rounded-lg', tone.icon]}>
+                <Icon name={item.icon} size={22} />
+              </span>
+              {'badge' in item && (
+                <span class="rounded-full border border-outline-variant px-2 py-0.5 text-[11px] font-medium text-on-surface-variant">
+                  {item.badge}
+                </span>
+              )}
+            </div>
+            <h3 class="mb-3 text-base font-semibold text-white">{item.title}</h3>
+            <ul class="space-y-1.5 text-sm leading-relaxed text-on-surface-variant">
+              {item.points.map((point) => (
+                <li class="flex items-start gap-2">
+                  <span class:list={['mt-2 h-1 w-1 shrink-0 rounded-full', tone.dot]} />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>

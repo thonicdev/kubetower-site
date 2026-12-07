@@ -1,5 +1,6 @@
 ---
 import Icon from '../Icon.astro';
+import Certified from './Certified.astro';
 import SpecStrip from './SpecStrip.astro';
 import { hero } from '~/config/landing';
 import { project, repoLinks } from '~/config/project';
@@ -104,5 +105,9 @@ import { withBase } from '~/lib/paths';
 
   <div class="relative z-10 mx-auto mt-8 max-w-5xl">
     <SpecStrip />
+  </div>
+
+  <div class="relative z-10 mx-auto mt-8 max-w-5xl">
+    <Certified />
   </div>
 </section>
