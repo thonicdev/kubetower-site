@@ -37,8 +37,6 @@ export const hero = {
   /** The pill above the headline: the three facts a visitor checks first. */
   eyebrow: ['Free', `Open source, ${project.license}`, 'No account'],
   lede: 'Every cluster in your kubeconfig in one window, from a single binary on your machine or a Helm chart in your cluster. No paid tier, no telemetry, nothing to sign up for.',
-  /** Said where the download button would be, until a release is public. */
-  releaseNote: 'First public release coming soon',
 } as const;
 
 export type Tone = 'primary' | 'secondary' | 'tertiary' | 'error';
@@ -225,7 +223,7 @@ export const highlights: Highlight[] = [
   },
   {
     /**
-     * Ten extras ship in the console today (the README of thonicdev/kubetower
+     * Thirteen extras ship in the console today (the README of thonicdev/kubetower
      * lists them, and the Extras section below shows each one). The Database
      * viewer is the one named as next, on a line of its own.
      */
