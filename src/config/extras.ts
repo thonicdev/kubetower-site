@@ -12,13 +12,16 @@
 import argocd from '~/assets/extras/argocd.png';
 import certmanager from '~/assets/extras/certmanager.png';
 import cnpg from '~/assets/extras/cnpg.png';
-import jvm from '~/assets/extras/jvm.png';
+import dns from '~/assets/extras/dns.png';
+import events from '~/assets/extras/events.png';
 import kubeadjust from '~/assets/extras/kubeadjust.png';
 import kubecron from '~/assets/extras/kubecron.png';
 import netinspect from '~/assets/extras/netinspect.png';
 import pending from '~/assets/extras/pending.png';
 import redis from '~/assets/extras/redis.png';
+import runtime from '~/assets/extras/runtime.png';
 import security from '~/assets/extras/security.png';
+import storage from '~/assets/extras/storage.png';
 
 export interface Extra {
   id: string;
@@ -37,12 +40,15 @@ export const extrasIntro = {
 export const extras: Extra[] = [
   { id: 'argocd', name: 'Argo CD and Flux', line: 'Sync, health and history of every application.', image: argocd },
   { id: 'certmanager', name: 'Cert Manager', line: 'What expires soon, failing orders, broken issuers.', image: certmanager },
-  { id: 'security', name: 'Security Centre', line: 'Trivy findings by severity, per workload.', image: security },
+  { id: 'dns', name: 'DNS', line: 'CoreDNS errors, latency and cache, per zone.', image: dns },
+  { id: 'events', name: 'Event Intelligence', line: 'Events grouped by cause, under what changed.', image: events },
+  { id: 'runtime', name: 'Runtime Inspector', line: 'Java, Go, Node.js and Python, inspected on a click.', image: runtime },
   { id: 'kubeadjust', name: 'Kube Adjust', line: 'Do requests and limits fit real usage?', image: kubeadjust },
-  { id: 'pending', name: 'Pod Debugging', line: 'Why a pod waits, and the closest node.', image: pending },
-  { id: 'netinspect', name: 'Network Inspector', line: 'Would one pod reach another? Read from the rules.', image: netinspect },
   { id: 'kubecron', name: 'Kube Cron', line: 'Does each CronJob run when it should?', image: kubecron },
-  { id: 'jvm', name: 'JVM Inspector', line: 'How close each Java heap is to its limit.', image: jvm },
+  { id: 'netinspect', name: 'Network Inspector', line: 'Would one pod reach another? Read from the rules.', image: netinspect },
+  { id: 'pending', name: 'Pod Debugging', line: 'Why a pod waits, and the closest node.', image: pending },
   { id: 'cnpg', name: 'Postgres (CNPG)', line: 'Primary, replicas, failovers and backups.', image: cnpg },
   { id: 'redis', name: 'Redis viewer', line: 'Keys, values and memory, read-only.', image: redis },
+  { id: 'security', name: 'Security Centre', line: 'Trivy findings by severity, per workload.', image: security },
+  { id: 'storage', name: 'Storage Inspector', line: 'Orphan volumes, full claims, last snapshot.', image: storage },
 ];

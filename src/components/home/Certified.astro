@@ -1,0 +1,27 @@
+---
+/**
+ * The trust line under the hero: text badges, never the certification logos
+ * (`certified` in `landing.ts` says why). The marks' attribution is in the footer.
+ */
+import Icon from '../Icon.astro';
+import { certified } from '~/config/landing';
+---
+
+<div class="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4">
+  <p class="flex items-center gap-2 text-sm font-medium text-white">
+    <Icon name="lucide:badge-check" size={18} class="text-primary" />
+    {certified.label}
+  </p>
+  <ul class="flex flex-wrap items-center justify-center gap-2" aria-label="Certifications">
+    {
+      certified.badges.map((badge) => (
+        <li
+          title={badge.title}
+          class="rounded-md border border-primary/30 bg-surface-container px-2.5 py-1 font-mono text-xs font-semibold tracking-wide text-primary"
+        >
+          {badge.name}
+        </li>
+      ))
+    }
+  </ul>
+</div>

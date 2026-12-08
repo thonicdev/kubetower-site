@@ -1,7 +1,8 @@
 ---
 import Icon from '../Icon.astro';
+import Certified from './Certified.astro';
 import SpecStrip from './SpecStrip.astro';
-import { hero } from '~/config/landing';
+import { hero, whatsNew } from '~/config/landing';
 import { project, repoLinks } from '~/config/project';
 import { withBase } from '~/lib/paths';
 ---
@@ -100,9 +101,23 @@ import { withBase } from '~/lib/paths';
     </div>
   </div>
 
-  <p class="relative z-10 mt-4 text-center text-sm text-on-surface-variant">{hero.releaseNote}</p>
+  <p class="relative z-10 mt-4 text-center text-sm">
+    <a
+      href="#whats-new"
+      class="inline-flex items-center gap-2 rounded-full border border-outline-variant/70 px-3 py-1 text-on-surface-variant transition-colors hover:border-primary/40 hover:text-white"
+    >
+      <span class="font-mono font-semibold text-primary">v{whatsNew.version}</span>
+      <span aria-hidden="true">·</span>
+      {whatsNew.title}
+      <Icon name="lucide:arrow-down" size={14} />
+    </a>
+  </p>
 
   <div class="relative z-10 mx-auto mt-8 max-w-5xl">
     <SpecStrip />
+  </div>
+
+  <div class="relative z-10 mx-auto mt-8 max-w-5xl">
+    <Certified />
   </div>
 </section>

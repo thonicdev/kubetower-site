@@ -37,11 +37,56 @@ export const hero = {
   /** The pill above the headline: the three facts a visitor checks first. */
   eyebrow: ['Free', `Open source, ${project.license}`, 'No account'],
   lede: 'Every cluster in your kubeconfig in one window, from a single binary on your machine or a Helm chart in your cluster. No paid tier, no telemetry, nothing to sign up for.',
-  /** Said where the download button would be, until a release is public. */
-  releaseNote: 'First public release coming soon',
 } as const;
 
 export type Tone = 'primary' | 'secondary' | 'tertiary' | 'error';
+
+/**
+ * Under the hero: the trust line. Text badges only — the certification names
+ * are the Linux Foundation's marks, and its logos and badge artwork need its
+ * written permission on a site promoting a product. The attribution is in the
+ * footer.
+ */
+export const certified = {
+  label: 'Built by Kubernetes-certified engineers',
+  badges: [
+    { name: 'CKA', title: 'Certified Kubernetes Administrator' },
+    { name: 'CKAD', title: 'Certified Kubernetes Application Developer' },
+    { name: 'CKS', title: 'Certified Kubernetes Security Specialist' },
+    { name: 'Kubestronaut', title: 'Kubestronaut' },
+  ],
+} as const;
+
+/**
+ * What is new in the latest release, one card per CHANGELOG entry it names.
+ * Each point is a limit the console keeps, not a hope: change it with the
+ * release, never ahead of it.
+ */
+export const whatsNew = {
+  version: '0.6.0',
+  title: "What's new",
+  items: [
+    {
+      icon: 'lucide:cpu',
+      title: 'Runtime Inspector, no tools in your image',
+      tone: 'secondary',
+      points: ['Go without pprof', 'Java without a JDK', 'Signed tool container, pinned by digest'],
+    },
+    {
+      icon: 'lucide:bot',
+      title: 'MCP server for your assistant',
+      tone: 'tertiary',
+      points: ['Read-only', 'Off by default, desktop only', 'Every read logged, no Secret values'],
+    },
+    {
+      icon: 'lucide:database',
+      title: 'SQL in CloudNativePG',
+      tone: 'primary',
+      badge: 'Beta',
+      points: ['One read-only statement', 'In the table window', '5 s timeout, 1,000 rows'],
+    },
+  ],
+} as const;
 
 /** What a card's preview shows: a capture, and what is on it. */
 export interface Preview {
@@ -178,7 +223,7 @@ export const highlights: Highlight[] = [
   },
   {
     /**
-     * Ten extras ship in the console today (the README of thonicdev/kubetower
+     * Thirteen extras ship in the console today (the README of thonicdev/kubetower
      * lists them, and the Extras section below shows each one). The Database
      * viewer is the one named as next, on a line of its own.
      */
@@ -188,14 +233,14 @@ export const highlights: Highlight[] = [
     tone: 'secondary',
     points: [
       'Argo CD and Flux, Cert Manager, Postgres',
-      'JVM, network policies, pending pods',
+      'Runtime Inspector, network policies, pending pods',
       'Right-sizing, CronJobs, Redis, Trivy',
       'A Database viewer, next',
     ],
     summary: 'Pages for what only some clusters run, switched on per cluster.',
     screenshot: {
       image: deliveryCenter,
-      alt: 'The Delivery Center: Argo CD applications counted by sync state, health and project, with the three that need attention drawn as cards first.',
+      alt: 'The Delivery Center: Argo CD applications counted by sync state, health and project, with the two that need attention drawn as cards first.',
     },
   },
   {
