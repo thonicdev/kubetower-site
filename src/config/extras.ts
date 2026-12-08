@@ -49,6 +49,6 @@ export const extras: Extra[] = [
   { id: 'pending', name: 'Pod Debugging', line: 'Why a pod waits, and the closest node.', image: pending },
   { id: 'cnpg', name: 'Postgres (CNPG)', line: 'Primary, replicas, failovers and backups.', image: cnpg },
   { id: 'redis', name: 'Redis viewer', line: 'Keys, values and memory, read-only.', image: redis },
-  { id: 'security', name: 'Security Centre', line: 'Trivy findings by severity, per workload.', image: security },
+  { id: 'security', name: 'Security Center', line: 'Trivy findings by severity, per workload.', image: security },
   { id: 'storage', name: 'Storage Inspector', line: 'Orphan volumes, full claims, last snapshot.', image: storage },
 ];
