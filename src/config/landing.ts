@@ -240,7 +240,7 @@ export const highlights: Highlight[] = [
     summary: 'Pages for what only some clusters run, switched on per cluster.',
     screenshot: {
       image: deliveryCenter,
-      alt: 'The Delivery Center: Argo CD applications counted by sync state, health and project, with the three that need attention drawn as cards first.',
+      alt: 'The Delivery Center: Argo CD applications counted by sync state, health and project, with the two that need attention drawn as cards first.',
     },
   },
   {

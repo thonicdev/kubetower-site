@@ -21,7 +21,7 @@ export const screenshots: Screenshot[] = [
   {
     id: 'overview',
     title: 'Cluster overview',
-    alt: 'A cluster overview: CPU, memory and pod requests as ring gauges, CPU and memory used over time, and the workloads by phase with deployments, statefulsets, daemonsets, jobs, cronjobs and pods counted.',
+    alt: 'A cluster overview: a node under memory pressure named first, CPU, memory and pods scheduled as ring gauges, CPU and memory used over time, and the workloads by phase with deployments, statefulsets, daemonsets, jobs, cronjobs and services counted.',
     image: overview,
   },
   {
