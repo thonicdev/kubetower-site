@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.0](https://github.com/thonicdev/kubetower-site/compare/v0.2.1...v0.3.0) (2026-12-19)
+
+
+### Features
+
+* **home:** link the hero to 0.6.0 and redraw thirteen extras ([#16](https://github.com/thonicdev/kubetower-site/issues/16)) ([3a02064](https://github.com/thonicdev/kubetower-site/commit/3a02064ee12f60c74a6d48ab639cebc62def2f06)), refs [#15](https://github.com/thonicdev/kubetower-site/issues/15)
+* link the console's repository now that it is public ([#2](https://github.com/thonicdev/kubetower-site/issues/2)) ([8d5ea6c](https://github.com/thonicdev/kubetower-site/commit/8d5ea6c13b1275985dcfb976bbe51e258f903bb8))
+
+
+### Bug Fixes
+
+* **content:** spell security center as the console does ([#18](https://github.com/thonicdev/kubetower-site/issues/18)) ([139725b](https://github.com/thonicdev/kubetower-site/commit/139725b36cccb3b5ab2bba76b318403435e04d41)), refs [#17](https://github.com/thonicdev/kubetower-site/issues/17)
+* **deps:** update astro to 7.4.7 ([#19](https://github.com/thonicdev/kubetower-site/issues/19)) ([f7e5f4b](https://github.com/thonicdev/kubetower-site/commit/f7e5f4b3fd72b7f3ecc31a96bb3f487b546bd5f0)), refs [#5](https://github.com/thonicdev/kubetower-site/issues/5)
+
 ## [0.2.1](https://github.com/thonicdev/kubetower-site/compare/v0.2.0...v0.2.1) (2026-11-18)
 
 
