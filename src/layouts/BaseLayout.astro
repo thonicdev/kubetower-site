@@ -19,9 +19,11 @@ interface Props {
   wide?: boolean;
   /** Skips the page padding the fixed header otherwise needs. */
   flush?: boolean;
+  /** A page with no address of its own, such as the 404: no canonical, not indexed. */
+  unlisted?: boolean;
 }
 
-const { title, description = site.description, bare = false, wide = false, flush = false } = Astro.props;
+const { title, description = site.description, bare = false, wide = false, flush = false, unlisted = false } = Astro.props;
 
 const fullTitle = bare ? title : `${title} — ${site.titleSuffix}`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
@@ -34,7 +36,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical.href} />
+    {unlisted ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical.href} />}
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#0a0e17" />
     <meta name="generator" content={Astro.generator} />
@@ -43,7 +45,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical.href} />
+    {!unlisted && <meta property="og:url" content={canonical.href} />}
     <meta name="twitter:card" content="summary_large_image" />
     <slot name="head" />
   </head>

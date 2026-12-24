@@ -270,6 +270,11 @@
     margin-top: 0.4em;
   }
 
+  /* A long name in a narrow column breaks instead of widening the page. */
+  .prose td code {
+    overflow-wrap: anywhere;
+  }
+
   .prose :not(pre) > code {
     font-family: var(--font-mono);
     font-size: 0.8125em;
@@ -321,7 +326,9 @@
     vertical-align: top;
   }
 
-  .prose td:first-child {
-    white-space: nowrap;
+  @media (min-width: 40rem) {
+    .prose td:first-child {
+      white-space: nowrap;
+    }
   }
 }

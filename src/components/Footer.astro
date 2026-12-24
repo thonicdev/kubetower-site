@@ -35,14 +35,14 @@ const links = [
       <span>Free and open source software ({project.license})</span>
     </div>
 
-    <nav class="flex flex-wrap items-center justify-center gap-5" aria-label="Footer">
+    <nav class="flex flex-wrap items-center justify-center gap-x-5" aria-label="Footer">
       {
         links.map((link) => (
           <a
             href={link.external ? link.href : withBase(link.href)}
             target={link.external ? '_blank' : undefined}
             rel={link.external ? 'noopener noreferrer' : undefined}
-            class="transition-colors hover:text-white"
+            class="flex min-h-9 items-center transition-colors hover:text-white"
           >
             {link.label}
           </a>

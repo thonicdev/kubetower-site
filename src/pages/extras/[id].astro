@@ -111,6 +111,7 @@ const rows: { use: string; rights: Right[] }[] = [{ use: 'The page', rights: pag
               <dd class="space-y-2.5">
                 {row.rights.map((right) => (
                   <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+                    {right.instead && <span class="text-on-surface-variant">or</span>}
                     <span class="rounded bg-primary/15 px-1.5 py-0.5 font-semibold text-primary">{right.verb}</span>
                     {right.resources.map((resource) => (
                       <span class="rounded bg-surface-container-highest px-1.5 py-0.5 text-on-surface">{resource}</span>

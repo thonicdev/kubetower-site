@@ -6,37 +6,62 @@ order: 5
 
 import CommandRow from '~/components/ui/CommandRow.astro';
 
-<CommandRow command={null} placeholder="Helm chart: not published yet" />
+<CommandRow command="helm install kubetower oci://ghcr.io/thonicdev/charts/kubetower --namespace kubetower --create-namespace" />
 
-The Helm chart is not published yet. Its source is in
-[kubetower-helm-charts](https://github.com/thonicdev/kubetower-helm-charts).
-The in-cluster mode itself exists: this page describes it, so you can prepare.
+You need Kubernetes 1.25 or later, Helm 3.8 or later and a default
+StorageClass. The chart picks the console's version; `--version <x.y.z>` pins the
+chart's own.
+
+## First sign-in
+
+```bash
+kubectl -n kubetower port-forward svc/kubetower 5823:5823
+kubectl -n kubetower get secret kubetower-initial-password \
+  -o jsonpath='{.data.password}' | base64 -d; echo
+```
+
+Open **http://127.0.0.1:5823** and sign in as `admin` with that password. Then
+delete the Secret; upgrades keep the password:
+
+```bash
+kubectl -n kubetower delete secret kubetower-initial-password
+```
+
+Everyone who uses this password has the rights of the console's ServiceAccount.
+For more than one person, use [single sign-on](#single-sign-on).
 
 ## How it works
 
-Start the binary with `--incluster`. The console then:
+The console:
 
 - manages **only the cluster it runs in**, using its own ServiceAccount;
 - lets people **sign in with your identity provider** (OIDC);
-- **checks your RBAC** before every read, change, shell or secret reveal.
+- with single sign-on, **checks each person's RBAC** before every read, change,
+  shell or secret reveal.
 
 Local shells, node shells, port-forwards and the Claude assistant are turned off
 in this mode.
 
 ## Single sign-on
 
-| Variable | Value |
-| --- | --- |
-| `KT_OIDC_ISSUER` | Your provider's URL |
-| `KT_OIDC_CLIENT_ID` | The client registered at the provider |
-| `KT_OIDC_CLIENT_SECRET` | Its secret (optional) |
-| `KT_OIDC_REDIRECT_URL` | `https://<your-host>/api/auth/oidc/callback` |
+In a `values.yaml`, passed to Helm with `-f values.yaml`:
+
+```yaml
+auth:
+  oidc:
+    issuer: https://idp.example.com/realms/main
+    clientID: kubetower
+    clientSecret: # leave out for a public client
+      existingSecret: kubetower-oidc
+      key: client-secret
+    redirectURL: https://kubetower.example.com/api/auth/oidc/callback
+```
 
 Everyone your provider accepts can sign in, so **restrict access at the
 provider**.
 
-Once SSO is on, the shared password is disabled. `KT_AUTH_LOCAL_ACCOUNT=true`
-keeps it.
+Once SSO is on, the shared password is disabled. `auth.localAccount: true` keeps
+it.
 
 ## Permissions
 
@@ -49,21 +74,37 @@ To check what someone can do:
 kubectl auth can-i delete pods --as alice@example.com --as-group <group>
 ```
 
-For these checks, the ServiceAccount needs `create` on `subjectaccessreviews`.
-It never needs `impersonate`.
-
 **Reading is checked too.** A list shows only the namespaces a person may list,
 and says when it was narrowed. A permission change can take up to a minute to
 apply.
 
-## What to deploy
+The console never does more than its own ServiceAccount may. By default the
+chart makes it read-only and leaves Secrets out:
 
-| | |
-| --- | --- |
-| Image | Built from the repository's `Dockerfile` |
-| Port | `5823` |
-| Volume | `/var/lib/kubetower` |
-| Liveness probe | `GET /healthz` |
-| Readiness probe | `GET /readyz` |
+| Value | Default | What it allows |
+| --- | --- | --- |
+| `rbac.readSecrets` | `false` | Secrets and Helm releases |
+| `rbac.write` | `false` | Edit, delete, scale, drain. Treat it as cluster-admin |
+| `rbac.exec` | `false` | Shells in any pod |
+| `rbac.debug` | `false` | Debug containers, with `rbac.exec` |
 
-Put it behind an ingress with TLS.
+## Ingress
+
+Give the console a host of its own: it works at the root path only.
+
+```yaml
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: kubetower.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: kubetower-tls
+      hosts: [kubetower.example.com]
+```
+
+Every other value is in the
+[chart's repository](https://github.com/thonicdev/kubetower-helm-charts).

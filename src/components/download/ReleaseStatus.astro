@@ -13,7 +13,9 @@
  * the chart's version, not the console's (ChartStatus.astro).
  *
  * The sizes are GitHub's own, never typed here: without an answer there are
- * none. A file the newest release does not carry keeps its built link.
+ * none. The page moves to the newest release only if that release carries every
+ * file the page names; otherwise all of it keeps the built release, so that no
+ * file is offered beside the checksums of another version.
  *
  * Links point at releases/download/<tag>/ rather than releases/latest/: GitHub's
  * "latest" is whichever release was last marked so, which need not be the
@@ -110,6 +112,8 @@ import { release } from '~/config/release';
 
     const apply = (latest: Latest) => {
       const swap = (text: string) => text.split(token).join(latest.version);
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-release-asset]')];
+      if (links.some((link) => latest.sizes[swap(link.dataset.releaseAsset ?? '')] === undefined)) return;
 
       for (const node of document.querySelectorAll<HTMLElement>('[data-release-version]')) {
         node.textContent = latest.version;
@@ -128,10 +132,9 @@ import { release } from '~/config/release';
 
       root.href = `${base}/tag/${encodeURIComponent(latest.tag)}`;
 
-      for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-release-asset]')) {
+      for (const link of links) {
         const asset = swap(link.dataset.releaseAsset ?? '');
-        const bytes = latest.sizes[asset];
-        if (bytes === undefined) continue;
+        const bytes = latest.sizes[asset] ?? 0;
         link.href = `${base}/download/${encodeURIComponent(latest.tag)}/${asset}`;
         const label = link.querySelector<HTMLElement>('[data-release-label]');
         if (label) label.textContent = asset;

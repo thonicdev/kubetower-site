@@ -22,7 +22,7 @@
   import PhotoSwipeLightbox from 'photoswipe/lightbox';
   import 'photoswipe/style.css';
 
-  new PhotoSwipeLightbox({
+  const lightbox = new PhotoSwipeLightbox({
     gallery: '[data-gallery]',
     children: 'a[data-pswp-width]',
     pswpModule: () => import('photoswipe'),
@@ -33,5 +33,18 @@
     secondaryZoomLevel: 1,
     maxZoomLevel: 3,
     wheelToZoom: true,
-  }).init();
+  });
+
+  /* PhotoSwipe says it is a dialog, not which one nor that the page behind is
+     out of reach; and the page behind would still scroll. */
+  lightbox.on('afterInit', () => {
+    const dialog = lightbox.pswp?.element;
+    dialog?.setAttribute('aria-modal', 'true');
+    dialog?.setAttribute('aria-label', 'Capture, full size');
+    document.documentElement.style.overflow = 'hidden';
+  });
+  lightbox.on('destroy', () => {
+    document.documentElement.style.overflow = '';
+  });
+  lightbox.init();
 </script>

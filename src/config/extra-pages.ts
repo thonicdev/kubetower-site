@@ -1,9 +1,12 @@
 /**
  * What each extra's own page says, by the id it has in `extras.ts`.
  *
- * The rights follow `web/app/extras/<id>/about.ts` in thonicdev/kubetower at
- * the released tag: read it again with each release. The captures come from the
- * same `shots:extras` as the previews; every name on them is invented.
+ * The rights follow `charts/kubetower/console-needs.yaml` in
+ * thonicdev/kubetower-helm-charts, the lines whose `extras` name the extra,
+ * every write among them: read it again with each release. `get` on
+ * `pods/exec` and `pods/portforward`, which only the WebSocket upgrade needs,
+ * is left out. The captures come from the console's own fixtures; every name
+ * on them is invented.
  */
 import { extraCapture } from './extras';
 import type { Crop } from './landing';
@@ -23,6 +26,8 @@ export interface Right {
   resources: string[];
   /** The API group, where it is not the core one, or the one object asked for. */
   group?: string;
+  /** Asked instead of the right above it, not on top of it. */
+  instead?: boolean;
 }
 
 export interface ExtraPage {
@@ -39,6 +44,13 @@ export interface ExtraPage {
   /** One short line, only where the usual roles are not enough. */
   note?: string;
 }
+
+/** Prometheus, through the API server's proxy or else through a port-forward. */
+const prometheus: Right[] = [
+  { verb: 'list', resources: ['services'] },
+  { verb: 'get', resources: ['services/proxy'] },
+  { verb: 'create', resources: ['pods/portforward'], instead: true },
+];
 
 const pages: Record<string, ExtraPage> = {
   argocd: {
@@ -71,8 +83,18 @@ const pages: Record<string, ExtraPage> = {
       { verb: 'list', resources: ['kustomizations'], group: 'kustomize.toolkit.fluxcd.io' },
       { verb: 'list', resources: ['helmreleases'], group: 'helm.toolkit.fluxcd.io' },
       { verb: 'list', resources: ['events', 'services'] },
+      { verb: 'list', resources: ['customresourcedefinitions'], group: 'apiextensions.k8s.io' },
     ],
     optional: [
+      { use: 'Refresh', rights: [{ verb: 'get, patch', resources: ['applications'], group: 'argoproj.io' }] },
+      {
+        use: 'In the lists',
+        rights: [
+          { verb: 'list', resources: ['pods'] },
+          { verb: 'list', resources: ['replicasets'], group: 'apps' },
+          { verb: 'list', resources: ['jobs'], group: 'batch' },
+        ],
+      },
       { use: 'Managed objects', rights: [{ verb: 'list', resources: ['the kinds an application deploys'] }] },
       {
         use: 'Argo CD’s own diff',
@@ -132,7 +154,7 @@ const pages: Record<string, ExtraPage> = {
         use: 'Connect and SQL',
         rights: [
           { verb: 'create', resources: ['pods/portforward'] },
-          { verb: 'get', resources: ['secrets'] },
+          { verb: 'get', resources: ['services', 'secrets'] },
           { verb: 'list', resources: ['databaseroles'], group: 'postgresql.cnpg.io' },
         ],
       },
@@ -170,7 +192,13 @@ const pages: Record<string, ExtraPage> = {
       { verb: 'list', resources: ['endpointslices'], group: 'discovery.k8s.io' },
     ],
     optional: [
-      { use: 'Open an instance', rights: [{ verb: 'create', resources: ['pods/portforward'] }] },
+      {
+        use: 'Open an instance',
+        rights: [
+          { verb: 'get', resources: ['services'] },
+          { verb: 'create', resources: ['pods/portforward'] },
+        ],
+      },
       { use: 'With a password', rights: [{ verb: 'get', resources: ['secrets'] }] },
     ],
   },
@@ -202,6 +230,7 @@ const pages: Record<string, ExtraPage> = {
       { verb: 'list', resources: ['persistentvolumes', 'persistentvolumeclaims', 'pods'] },
       { verb: 'list', resources: ['storageclasses'], group: 'storage.k8s.io' },
       { verb: 'list', resources: ['statefulsets'], group: 'apps' },
+      { verb: 'list', resources: ['customresourcedefinitions'], group: 'apiextensions.k8s.io' },
     ],
     optional: [
       {
@@ -211,6 +240,7 @@ const pages: Record<string, ExtraPage> = {
           { verb: 'get', resources: ['nodes/proxy'] },
         ],
       },
+      { use: 'Prometheus', rights: prometheus },
       {
         use: 'Snapshots',
         rights: [
@@ -240,7 +270,7 @@ const pages: Record<string, ExtraPage> = {
         line: 'The same view, in its Activity tab.',
         image: shot('events/activity'),
         alt: 'The Activity tab of a crash-looping pod: its causes, its timeline and its groups of events.',
-        crop: { zoom: 112, x: 7, y: 21 },
+        crop: { zoom: 104 },
       },
     ],
     rights: [
@@ -291,7 +321,7 @@ const pages: Record<string, ExtraPage> = {
       {
         use: 'Node checks',
         rights: [
-          { verb: 'list', resources: ['nodes'] },
+          { verb: 'list', resources: ['nodes', 'namespaces'] },
         ],
       },
       {
@@ -355,6 +385,15 @@ const pages: Record<string, ExtraPage> = {
           { verb: 'create', resources: ['pods/portforward'] },
         ],
       },
+      {
+        use: 'Tool container, on a confirmed click',
+        rights: [
+          { verb: 'patch', resources: ['pods/ephemeralcontainers'] },
+          { verb: 'create', resources: ['pods/exec'] },
+          { verb: 'get', resources: ['pods'] },
+        ],
+      },
+      { use: 'Seven days of memory', rights: prometheus },
     ],
   },
   netinspect: {
@@ -386,6 +425,7 @@ const pages: Record<string, ExtraPage> = {
       { verb: 'list', resources: ['networkpolicies'], group: 'networking.k8s.io' },
       { verb: 'list', resources: ['pods', 'namespaces'] },
       { verb: 'list', resources: ['daemonsets'], group: 'apps' },
+      { verb: 'list', resources: ['customresourcedefinitions'], group: 'apiextensions.k8s.io' },
     ],
     optional: [
       {
@@ -409,14 +449,15 @@ const pages: Record<string, ExtraPage> = {
       {
         use: 'Hubble flows',
         rights: [
-          { verb: 'list', resources: ['services'], group: 'kube-system' },
+          { verb: 'get, list', resources: ['services'], group: 'kube-system' },
           { verb: 'create', resources: ['pods/portforward'], group: 'kube-system' },
         ],
       },
       {
         use: 'Calico flows',
         rights: [
-          { verb: 'list', resources: ['services', 'configmaps'], group: 'calico-system' },
+          { verb: 'get, list', resources: ['services'], group: 'calico-system' },
+          { verb: 'list', resources: ['configmaps'], group: 'calico-system' },
           { verb: 'get', resources: ['secrets'], group: 'whisker-backend-key-pair' },
           { verb: 'create', resources: ['pods/portforward'], group: 'calico-system' },
         ],
@@ -445,11 +486,12 @@ const pages: Record<string, ExtraPage> = {
         line: 'Queries and SERVFAIL, as columns.',
         image: shot('dns/column'),
         alt: 'The Pods list, with queries per second and the share of SERVFAIL on the CoreDNS pods.',
-        crop: { zoom: 290, x: 65, y: 4 },
+        crop: { zoom: 250, x: 60, y: 10 },
       },
     ],
     rights: [
-      { verb: 'list', resources: ['pods'] },
+      { verb: 'list', resources: ['pods', 'configmaps'] },
+      ...prometheus,
     ],
     optional: [],
   },
@@ -479,8 +521,9 @@ const pages: Record<string, ExtraPage> = {
       },
     ],
     rights: [
-      { verb: 'list', resources: ['certificates', 'issuers', 'clusterissuers'], group: 'cert-manager.io' },
+      { verb: 'list', resources: ['certificates', 'certificaterequests', 'issuers', 'clusterissuers'], group: 'cert-manager.io' },
       { verb: 'list', resources: ['orders', 'challenges'], group: 'acme.cert-manager.io' },
+      { verb: 'list', resources: ['customresourcedefinitions'], group: 'apiextensions.k8s.io' },
     ],
     optional: [
       {
@@ -521,6 +564,7 @@ const pages: Record<string, ExtraPage> = {
       { verb: 'list', resources: ['pods', 'services'] },
       { verb: 'list', resources: ['replicasets'], group: 'apps' },
       { verb: 'list', resources: ['jobs'], group: 'batch' },
+      { verb: 'list', resources: ['customresourcedefinitions'], group: 'apiextensions.k8s.io' },
     ],
     optional: [
       {
@@ -581,7 +625,7 @@ const pages: Record<string, ExtraPage> = {
     ],
     rights: [
       { verb: 'list', resources: ['pods', 'nodes', 'namespaces', 'persistentvolumeclaims'] },
-      { verb: 'list', resources: ['replicasets'], group: 'apps' },
+      { verb: 'list', resources: ['replicasets', 'controllerrevisions'], group: 'apps' },
       { verb: 'list', resources: ['jobs'], group: 'batch' },
       { verb: 'list', resources: ['horizontalpodautoscalers'], group: 'autoscaling' },
       { verb: 'list', resources: ['verticalpodautoscalers'], group: 'autoscaling.k8s.io' },
@@ -597,10 +641,7 @@ const pages: Record<string, ExtraPage> = {
       },
       {
         use: 'Seven days',
-        rights: [
-          { verb: 'list', resources: ['services'] },
-          { verb: 'get', resources: ['services/proxy'] },
-        ],
+        rights: prometheus,
       },
       {
         use: 'Disks',
@@ -615,7 +656,7 @@ const pages: Record<string, ExtraPage> = {
     points: [
       {
         title: 'A year of runs',
-        line: 'A day with a failure is red.',
+        line: 'With a collector. A failure is red.',
         image: extraCapture('kubecron'),
         alt: 'A heatmap with one square per day, red where a run failed.',
         crop: { zoom: 180, y: 16 },
@@ -656,7 +697,7 @@ const pages: Record<string, ExtraPage> = {
         ],
       },
     ],
-    note: 'Without a collector, history stops at the Jobs the cluster keeps.',
+    note: 'Without a collector: no year of runs, only the Jobs the cluster keeps.',
   },
 };
 

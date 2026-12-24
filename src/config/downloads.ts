@@ -215,7 +215,7 @@ export const downloadPlatforms: DownloadPlatform[] = [
         { text: ' install kubetower oci://ghcr.io/thonicdev/charts/kubetower \\' },
       ],
       [{ text: '  --version ' }, { text: CHART_VERSION_TOKEN, tone: 'warning', chartVersion: true }, { text: ' \\' }],
-      [{ text: '  --namespace ' }, { text: 'kubetower-system', tone: 'tertiary' }, { text: ' \\' }],
+      [{ text: '  --namespace ' }, { text: 'kubetower', tone: 'tertiary' }, { text: ' \\' }],
       [{ text: '  --create-namespace' }],
     ],
   },
