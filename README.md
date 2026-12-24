@@ -121,9 +121,10 @@ route to register. Components can be imported into the prose; `~/` resolves to
 Fonts are self-hosted through Fontsource and icons are inlined as SVG at build
 time, so no asset is fetched from anywhere else.
 
-**One request leaves the page**: the header's star count, read from
-`api.github.com` by the visitor's browser so the number stays current between
-deploys. It is cached in `sessionStorage` for an hour — the anonymous API allows
+**The only requests that leave a page go to `api.github.com`**: the header's star
+count on every page, and the latest release and chart version on the download
+page. The visitor's browser reads them, so they stay current between deploys. The
+star count is cached in `sessionStorage` for an hour — the anonymous API allows
 60 requests an hour per address — and the button degrades to a plain link to the
 repository when the API cannot answer, which is what happens while the repository
 is private.

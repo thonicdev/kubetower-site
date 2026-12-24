@@ -47,12 +47,15 @@ when you close it. A `.deb` or `.rpm` waits for **Restart now** in **Settings**.
 | `--unattended` | No dialog, for scripts and services |
 | `--install` | Installs the binary of a `.tar.gz` for your user (macOS, Linux) |
 | `--uninstall` | Removes it, keeps your settings |
-| `--reset-password` | Creates a new password, shows it once |
+| `--reset-password` | Creates a new password for the sign-in page, shows it once |
 | `--version` | Prints the version |
 | `--help` | Prints the flags |
 
-On Windows, `--app` uses a native window. On macOS and Linux it opens a Chrome
-or Edge window without tabs, or your usual browser if neither is installed.
+On Windows and macOS, `--app` uses a native window. On Linux it opens a Chrome or
+Edge window without tabs, or your usual browser if neither is installed.
+
+Most downloads do not put `kubetower` on your `PATH`: call the program by its
+full path there.
 
 ## Your data
 
@@ -78,6 +81,7 @@ kubetower **never writes to your kubeconfig**.
 | `-setup.exe` | **Apps & features** |
 | `.deb` | `sudo apt remove kubetower` |
 | `.rpm` | `sudo dnf remove kubetower` |
-| `--install` | `kubetower --uninstall` |
+| `.zip`, `.AppImage` | Delete the folder or the file |
+| `--install` | `kubetower --uninstall`, by its full path if it is not on your `PATH` |
 
 Your settings stay in `~/.kubetower`. Delete that folder to remove them too.

@@ -490,10 +490,10 @@ const pages: Record<string, ExtraPage> = {
       },
     ],
     rights: [
-      { verb: 'list', resources: ['pods', 'configmaps'] },
+      { verb: 'list', resources: ['pods'] },
       ...prometheus,
     ],
-    optional: [],
+    optional: [{ use: 'Zones served', rights: [{ verb: 'list', resources: ['configmaps'] }] }],
   },
   certmanager: {
     requires: 'cert-manager',

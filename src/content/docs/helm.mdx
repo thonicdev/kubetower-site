@@ -14,14 +14,21 @@ chart's own.
 
 ## First sign-in
 
+Read the first password:
+
 ```bash
-kubectl -n kubetower port-forward svc/kubetower 5823:5823
 kubectl -n kubetower get secret kubetower-initial-password \
   -o jsonpath='{.data.password}' | base64 -d; echo
 ```
 
-Open **http://127.0.0.1:5823** and sign in as `admin` with that password. Then
-delete the Secret; upgrades keep the password:
+Then reach the console. This command runs until you stop it:
+
+```bash
+kubectl -n kubetower port-forward svc/kubetower 5823:5823
+```
+
+Open **http://127.0.0.1:5823** and sign in as `admin` with that password. Then,
+in another terminal, delete the Secret; upgrades keep the password:
 
 ```bash
 kubectl -n kubetower delete secret kubetower-initial-password
@@ -44,7 +51,15 @@ in this mode.
 
 ## Single sign-on
 
-In a `values.yaml`, passed to Helm with `-f values.yaml`:
+Put the client secret your provider gave you in a Secret first: without it, the
+console does not start. Skip this for a public client.
+
+```bash
+kubectl -n kubetower create secret generic kubetower-oidc \
+  --from-literal=client-secret=<client-secret>
+```
+
+Then, in a `values.yaml`:
 
 ```yaml
 auth:
@@ -55,6 +70,13 @@ auth:
       existingSecret: kubetower-oidc
       key: client-secret
     redirectURL: https://kubetower.example.com/api/auth/oidc/callback
+```
+
+Apply it to the console you installed:
+
+```bash
+helm upgrade kubetower oci://ghcr.io/thonicdev/charts/kubetower \
+  --namespace kubetower -f values.yaml
 ```
 
 Everyone your provider accepts can sign in, so **restrict access at the
@@ -84,6 +106,7 @@ chart makes it read-only and leaves Secrets out:
 | Value | Default | What it allows |
 | --- | --- | --- |
 | `rbac.readSecrets` | `false` | Secrets and Helm releases |
+| `rbac.customResources` | `false` | Custom resources, read-only |
 | `rbac.write` | `false` | Edit, delete, scale, drain. Treat it as cluster-admin |
 | `rbac.exec` | `false` | Shells in any pod |
 | `rbac.debug` | `false` | Debug containers, with `rbac.exec` |
