@@ -1,40 +1,30 @@
 ---
-/**
- * The extras as a grid of their own captures: seen at a glance, read in one
- * line each. A card links to nothing — the console is where they open.
- */
-import { Image } from 'astro:assets';
-import { extras, extrasIntro } from '~/config/extras';
+/** The extras as a grid of their own captures. A card opens that extra's page. */
+import ExtraCard from '../ExtraCard.astro';
+import { extraCapture, extras, extrasIntro } from '~/config/extras';
+import { customExtras } from '~/config/landing';
+
+const sizes = '(min-width: 1024px) 220px, 50vw';
 ---
 
 <section id="extras" class="mx-auto max-w-6xl scroll-mt-24 border-t border-outline-variant/50 px-6 py-16">
-  <div class="mx-auto max-w-2xl text-center">
-    <h2 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">{extrasIntro.title}</h2>
-    <p class="mx-auto mt-3 max-w-xl text-base leading-relaxed text-on-surface-variant">{extrasIntro.lede}</p>
-  </div>
-
-  <ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+  <h2 class="text-center text-3xl font-bold tracking-tight text-white sm:text-4xl">{extrasIntro.title}</h2>
+  <ul class="mt-4 flex flex-wrap justify-center gap-2">
     {
-      extras.map((extra) => (
-        <li class="overflow-hidden rounded-xl border border-outline-variant/70 bg-surface-container transition-colors hover:border-primary/40">
-          <Image
-            src={extra.image}
-            alt=""
-            width={480}
-            widths={[320, 480, 640]}
-            sizes="(min-width: 1024px) 220px, (min-width: 640px) 50vw, 100vw"
-            format="webp"
-            loading="lazy"
-            class="block aspect-[16/10] h-auto w-full border-b border-outline-variant/60 object-cover object-top"
-          />
-          <div class="p-3.5">
-            <h3 class="text-sm font-semibold text-white">{extra.name}</h3>
-            <p class="mt-1 text-xs leading-relaxed text-on-surface-variant">{extra.line}</p>
-          </div>
+      extrasIntro.badges.map((badge) => (
+        <li class="rounded-full border border-outline-variant bg-surface-container-low px-2.5 py-0.5 text-xs text-on-surface-variant">
+          {badge}
         </li>
       ))
     }
   </ul>
 
-  <p class="mt-6 text-center text-sm text-on-surface-variant">{extrasIntro.next}</p>
+  <ul class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
+    {
+      extras.map((extra) => (
+        <ExtraCard href={`/extras/${extra.id}`} name={extra.name} line={extra.line} image={extraCapture(extra.id)} {sizes} level={3} />
+      ))
+    }
+    <ExtraCard href={customExtras.path} name={customExtras.title} line={customExtras.line} image={customExtras.page.image} {sizes} level={3} />
+  </ul>
 </section>

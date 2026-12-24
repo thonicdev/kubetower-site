@@ -20,7 +20,6 @@ export interface FaqItem {
 
 export const faqIntro = {
   title: 'Questions, answered short',
-  lede: 'What people ask before they run an unfamiliar binary against a production cluster.',
 } as const;
 
 export const faq: FaqItem[] = [

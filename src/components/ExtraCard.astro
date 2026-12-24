@@ -1,0 +1,37 @@
+---
+/** One extra in a grid: its capture, its name, its line. The card opens its page. */
+import { Image } from 'astro:assets';
+import { withBase } from '~/lib/paths';
+
+interface Props {
+  href: string;
+  name: string;
+  line: string;
+  image: ImageMetadata;
+  /** The `sizes` of the image. */
+  sizes: string;
+  /** The heading's level, under the page's own. */
+  level: 2 | 3;
+}
+
+const { href, name, line, image, sizes, level } = Astro.props;
+const Heading = `h${level}` as const;
+---
+
+<li class="group/card relative flex flex-col overflow-hidden rounded-xl border border-outline-variant/70 bg-surface-container transition-colors focus-within:border-primary hover:border-primary/60">
+  <Image
+    src={image}
+    alt=""
+    widths={[320, 480, 640, 960]}
+    sizes={sizes}
+    format="webp"
+    loading="lazy"
+    class="block aspect-[16/10] h-auto w-full border-b border-outline-variant/60 object-cover object-top"
+  />
+  <div class="p-3.5">
+    <Heading class="text-sm font-semibold text-white">
+      <a href={withBase(href)} class="after:absolute after:inset-0 group-hover/card:text-primary">{name}</a>
+    </Heading>
+    <p class="mt-1 text-xs leading-relaxed text-on-surface-variant">{line}</p>
+  </div>
+</li>

@@ -166,44 +166,25 @@
 }
 
 /* --------------------------------------------------------------------------
-   Spotlight border, used by <SpotlightCard>.
+   Reveal on scroll.
 
-   A radial gradient painted into a 1px ring via mask composition, following
-   the pointer through the --spotlight-x / --spotlight-y custom properties the
-   component's script sets. Utilities cannot express the mask pair, so it is
-   plain CSS attached to one class.
+   Driven by the scroll position, in CSS alone: where a browser has no view
+   timeline, or the visitor asks for less motion, the block is simply there.
    -------------------------------------------------------------------------- */
-@layer components {
-  .spotlight {
-    position: relative;
-  }
-
-  .spotlight::before {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: radial-gradient(
-      400px circle at var(--spotlight-x, -200px) var(--spotlight-y, -200px),
-      color-mix(in oklab, var(--spotlight-color, var(--color-primary)) 40%, transparent),
-      transparent 60%
-    );
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
+@keyframes reveal {
+  from {
     opacity: 0;
-    transition: opacity 0.3s ease;
+    transform: translateY(24px);
   }
+}
 
-  .spotlight:hover::before {
-    opacity: 1;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
   }
 }
 

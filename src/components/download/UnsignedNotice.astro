@@ -1,12 +1,11 @@
 ---
 /**
- * The unsigned-build notice, above a platform's download buttons.
- *
- * Always rendered, never behind the release check: a visitor reads it before
- * the click, not after Windows or macOS has already refused the file. The
- * version in the check command shows as <version> until the release script
- * (ReleaseStatus.astro) knows it, then becomes the real one.
+ * The unsigned-build notice, right under a platform's download buttons and
+ * always open: a visitor reads it before Windows or macOS refuses the file.
+ * The check command names the release the page was built with until the
+ * release script (ReleaseStatus.astro) knows the newest one.
  */
+import { release } from '~/config/release';
 import Icon from '../Icon.astro';
 import { VERSION_TOKEN, type Rich, type UnsignedNotice } from '~/config/downloads';
 
@@ -22,13 +21,13 @@ const pieces = (line: string) => line.split(VERSION_TOKEN);
 const bold = (text: Rich) => text.map((part) => (typeof part === 'string' ? { text: part } : { text: part.strong, strong: true }));
 ---
 
-<aside data-unsigned-notice aria-label={notice.title} class="mt-6 rounded-xl border border-warning/40 bg-warning/5 p-5">
+<aside data-unsigned-notice aria-label={notice.title} class="mt-4 rounded-xl border border-warning/40 bg-warning/5 p-4 sm:p-5">
   <div class="flex items-start gap-3">
     <span class="mt-0.5 shrink-0 text-warning">
       <Icon name="lucide:shield-alert" size={18} />
     </span>
     <div class="min-w-0 flex-1">
-      <h4 class="text-sm font-bold text-white">{notice.title}</h4>
+      <h3 class="text-sm font-bold text-white">{notice.title}</h3>
       <p class="mt-1 text-xs leading-relaxed text-on-surface-variant">
         {bold(notice.lede).map((part) => (part.strong ? <strong class="font-semibold text-white">{part.text}</strong> : part.text))}
       </p>
@@ -52,7 +51,7 @@ const bold = (text: Rich) => text.map((part) => (typeof part === 'string' ? { te
           <pre
             aria-label={notice.verify.shell}
             class="mt-2 overflow-x-auto rounded-lg border border-outline-variant bg-surface-container-lowest p-3 font-mono text-[11px] leading-relaxed text-on-surface"><code>{notice.verify.lines.map((line, index) => [
-            ...pieces(line).flatMap((piece, at) => (at > 0 ? [<span class="text-warning" data-release-version>{'<version>'}</span>, piece] : [piece])),
+            ...pieces(line).flatMap((piece, at) => (at > 0 ? [<span class="text-warning" data-release-version>{release.version}</span>, piece] : [piece])),
             index < notice.verify.lines.length - 1 ? '\n' : '',
           ])}</code></pre>
           <p class="mt-2 text-on-surface-variant">{notice.verify.result}</p>

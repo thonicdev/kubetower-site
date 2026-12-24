@@ -1,0 +1,37 @@
+---
+/**
+ * The full-screen viewer behind every capture, once per page: PhotoSwipe over
+ * the links of each `data-gallery`. Its core is loaded on the first open.
+ */
+---
+
+<style is:global>
+  /* `:root .pswp` outweighs the library's own defaults whatever the order the
+     stylesheets are emitted in. */
+  :root .pswp {
+    --pswp-bg: var(--color-surface-container-lowest);
+    --pswp-placeholder-bg: var(--color-surface-container);
+    --pswp-icon-color: var(--color-on-surface);
+    --pswp-icon-color-secondary: var(--color-surface-container-lowest);
+    --pswp-icon-stroke-color: transparent;
+    --pswp-icon-stroke-width: 0;
+  }
+</style>
+
+<script>
+  import PhotoSwipeLightbox from 'photoswipe/lightbox';
+  import 'photoswipe/style.css';
+
+  new PhotoSwipeLightbox({
+    gallery: '[data-gallery]',
+    children: 'a[data-pswp-width]',
+    pswpModule: () => import('photoswipe'),
+    /* The thumbnail is often a part of the picture, so it cannot grow into it. */
+    showHideAnimationType: 'fade',
+    bgOpacity: 0.97,
+    padding: { top: 16, bottom: 16, left: 12, right: 12 },
+    secondaryZoomLevel: 1,
+    maxZoomLevel: 3,
+    wheelToZoom: true,
+  }).init();
+</script>

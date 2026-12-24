@@ -1,54 +1,150 @@
 /**
- * The extras, as the home page's Extras section shows them.
+ * The extras, as the home page, /extras and their own pages show them.
  *
- * One entry per extra that ships in the console, in the order and with the
- * wording of the console's own README (thonicdev/kubetower), so the two never
- * disagree. Each capture is that extra's own preview.png
- * (web/app/extras/<id>/assets/preview.png), taken against made-up clusters:
- * every name, host and image on them is invented. When an extra is added
- * there, add it here with its capture; nothing that is not in the console goes
- * on this list.
+ * To add one: put its capture in src/assets/extras/<id>.png, 2560 by 1600, add
+ * one entry below, and its page in `extra-pages.ts`; the build fails without
+ * it. The capture is what `shots:extras` draws in thonicdev/kubetower at the
+ * released tag, at a device scale factor of 2.
+ *
+ * Only what the released console carries goes on this list, under the name its
+ * README gives it; `npm run check:release` compares the ids with the release.
+ * The captures are drawn against made-up clusters: every name on them is
+ * invented.
  */
-import argocd from '~/assets/extras/argocd.png';
-import certmanager from '~/assets/extras/certmanager.png';
-import cnpg from '~/assets/extras/cnpg.png';
-import dns from '~/assets/extras/dns.png';
-import events from '~/assets/extras/events.png';
-import kubeadjust from '~/assets/extras/kubeadjust.png';
-import kubecron from '~/assets/extras/kubecron.png';
-import netinspect from '~/assets/extras/netinspect.png';
-import pending from '~/assets/extras/pending.png';
-import redis from '~/assets/extras/redis.png';
-import runtime from '~/assets/extras/runtime.png';
-import security from '~/assets/extras/security.png';
-import storage from '~/assets/extras/storage.png';
+
+const captures = import.meta.glob<{ default: ImageMetadata }>('../assets/extras/*.png', { eager: true });
+
+export const extraGroups = [
+  { id: 'delivery', label: 'Delivery' },
+  { id: 'data', label: 'Data' },
+  { id: 'diagnostics', label: 'Diagnostics' },
+  { id: 'network', label: 'Network and security' },
+  { id: 'cost', label: 'Cost and jobs' },
+] as const;
 
 export interface Extra {
   id: string;
+  group: (typeof extraGroups)[number]['id'];
+  icon: string;
   name: string;
   /** One line: what the page answers. */
   line: string;
-  image: ImageMetadata;
+  /** Describes the capture for anyone who cannot see it. */
+  alt: string;
 }
 
-export const extrasIntro = {
-  title: 'Extras, built in',
-  lede: 'Pages for what your clusters run, switched on per cluster. All free, all in the same binary.',
-  next: 'Next: a Database viewer for MySQL, MariaDB and MongoDB.',
-} as const;
+export const extrasIntro = { title: 'Extras, built in', badges: ['Free', 'Same binary', 'Off until you turn one on'] } as const;
 
 export const extras: Extra[] = [
-  { id: 'argocd', name: 'Argo CD and Flux', line: 'Sync, health and history of every application.', image: argocd },
-  { id: 'certmanager', name: 'Cert Manager', line: 'What expires soon, failing orders, broken issuers.', image: certmanager },
-  { id: 'dns', name: 'DNS', line: 'CoreDNS errors, latency and cache, per zone.', image: dns },
-  { id: 'events', name: 'Event Intelligence', line: 'Events grouped by cause, under what changed.', image: events },
-  { id: 'runtime', name: 'Runtime Inspector', line: 'Java, Go, Node.js and Python, inspected on a click.', image: runtime },
-  { id: 'kubeadjust', name: 'Kube Adjust', line: 'Do requests and limits fit real usage?', image: kubeadjust },
-  { id: 'kubecron', name: 'Kube Cron', line: 'Does each CronJob run when it should?', image: kubecron },
-  { id: 'netinspect', name: 'Network Inspector', line: 'Would one pod reach another? Read from the rules.', image: netinspect },
-  { id: 'pending', name: 'Pod Debugging', line: 'Why a pod waits, and the closest node.', image: pending },
-  { id: 'cnpg', name: 'Postgres (CNPG)', line: 'Primary, replicas, failovers and backups.', image: cnpg },
-  { id: 'redis', name: 'Redis viewer', line: 'Keys, values and memory, read-only.', image: redis },
-  { id: 'security', name: 'Security Center', line: 'Trivy findings by severity, per workload.', image: security },
-  { id: 'storage', name: 'Storage Inspector', line: 'Orphan volumes, full claims, last snapshot.', image: storage },
+  {
+    id: 'argocd',
+    group: 'delivery',
+    icon: 'lucide:git-branch',
+    name: 'Argo CD and Flux',
+    line: 'Sync, health and history of every application.',
+    alt: 'Argo CD applications counted by sync state, health and project, the two that need attention first.',
+  },
+  {
+    id: 'cnpg',
+    group: 'data',
+    icon: 'lucide:database',
+    name: 'Postgres (CNPG)',
+    line: 'Primary, replicas, failovers and backups.',
+    alt: 'Nine CloudNativePG clusters as cards, each with its instances ready, its replicas, its last backup and its certificates.',
+  },
+  {
+    id: 'redis',
+    group: 'data',
+    icon: 'lucide:key-round',
+    name: 'Redis viewer',
+    line: 'Keys, values and memory, read-only.',
+    alt: 'Nine Redis and Valkey deployments as cards, one degraded and one down, each with its version and replicas.',
+  },
+  {
+    id: 'storage',
+    group: 'data',
+    icon: 'lucide:hard-drive',
+    name: 'Storage Inspector',
+    line: 'Orphan volumes, full claims, last snapshot.',
+    alt: 'Volume claims with how full each is, its class, what mounts it and its last snapshot.',
+  },
+  {
+    id: 'events',
+    group: 'diagnostics',
+    icon: 'lucide:activity',
+    name: 'Event Intelligence',
+    line: 'Events grouped by cause, under what changed.',
+    alt: 'Kubernetes events on a one-hour timeline, grouped by workload and cause under the rollouts and node changes before them.',
+  },
+  {
+    id: 'pending',
+    group: 'diagnostics',
+    icon: 'lucide:hourglass',
+    name: 'Pod Debugging',
+    line: 'Why a pod waits, and the closest node.',
+    alt: 'Twenty pending pods with the reason each waits and its closest node, beside the room left on every node.',
+  },
+  {
+    id: 'runtime',
+    group: 'diagnostics',
+    icon: 'lucide:cpu',
+    name: 'Runtime Inspector',
+    line: 'Java, Go, Node.js and Python, inspected on a click.',
+    alt: 'Java pods by namespace, each with its heap drawn against its memory limit and its risk of being killed.',
+  },
+  {
+    id: 'netinspect',
+    group: 'network',
+    icon: 'lucide:network',
+    name: 'Network Inspector',
+    line: 'Would one pod reach another? Read from the rules.',
+    alt: 'A matrix of which namespace may reach which, and a denied verdict between two pods with the policy that decides.',
+  },
+  {
+    id: 'dns',
+    group: 'network',
+    icon: 'lucide:globe',
+    name: 'DNS',
+    line: 'CoreDNS errors, latency and cache, per zone.',
+    alt: 'CoreDNS queries per second, error shares, latency and cache hits as tiles and charts, then per pod, upstream and zone.',
+  },
+  {
+    id: 'certmanager',
+    group: 'network',
+    icon: 'lucide:badge-check',
+    name: 'Cert Manager',
+    line: 'What expires soon, failing orders, broken issuers.',
+    alt: 'Certificates on a 90-day strip, then listed with the days each has left, the expired one first.',
+  },
+  {
+    id: 'security',
+    group: 'network',
+    icon: 'lucide:shield-alert',
+    name: 'Security Center',
+    line: 'Trivy findings by severity, per workload.',
+    alt: 'Vulnerabilities by severity as tiles, then by namespace, by image and by workload.',
+  },
+  {
+    id: 'kubeadjust',
+    group: 'cost',
+    icon: 'lucide:scale',
+    name: 'KubeAdjust',
+    line: 'Do requests and limits fit real usage?',
+    alt: 'Requests and limits to raise or reduce, each with its confidence, then every namespace against its real usage.',
+  },
+  {
+    id: 'kubecron',
+    group: 'cost',
+    icon: 'lucide:calendar-clock',
+    name: 'KubeCron',
+    line: 'Does each CronJob run when it should?',
+    alt: 'A year of CronJob runs as a heatmap, then each CronJob with its schedule, its next run and its failures.',
+  },
 ];
+
+/** The preview of an extra; a missing file fails the build. */
+export function extraCapture(id: string): ImageMetadata {
+  const capture = captures[`../assets/extras/${id}.png`];
+  if (!capture) throw new Error(`No capture for the extra "${id}": add src/assets/extras/${id}.png`);
+  return capture.default;
+}

@@ -1,0 +1,57 @@
+---
+/**
+ * One capture: a link to the whole picture, showing all of it or a readable
+ * part of it. Zoom.astro opens the links of a `data-gallery` full screen; with
+ * no script the link still opens the picture.
+ */
+import { getImage, Image } from 'astro:assets';
+import type { Crop } from '~/config/landing';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  /** Without it the whole capture is drawn at its own proportions. */
+  crop?: Crop;
+  /** The `sizes` of the image, zoom included. */
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const { image, alt, crop, sizes, eager = false, class: className } = Astro.props;
+const full = await getImage({ src: image, width: image.width, format: 'webp' });
+const widths = [480, 720, 960, 1280, 1708, 2560].filter((width) => width < image.width).concat(image.width);
+---
+
+<a
+  href={full.src}
+  data-pswp-width={image.width}
+  data-pswp-height={image.height}
+  target="_blank"
+  rel="noreferrer"
+  class:list={['group/capture relative block cursor-zoom-in overflow-hidden bg-surface-container-lowest', className]}
+>
+  <Image
+    src={image}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    format="webp"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    class:list={['block h-auto max-w-none', crop ? 'crop' : 'w-full']}
+    style={crop && `--zoom:${crop.zoom}%;--wide:${crop.wide ?? crop.zoom}%;translate:-${crop.x ?? 0}% -${crop.y ?? 0}%`}
+  />
+</a>
+
+<style>
+  .crop {
+    width: var(--zoom);
+  }
+
+  @media (min-width: 64rem) {
+    .crop {
+      width: var(--wide);
+    }
+  }
+</style>

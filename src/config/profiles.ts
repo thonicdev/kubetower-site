@@ -54,8 +54,7 @@ export interface Profile {
 }
 
 export const profilesIntro = {
-  title: 'Desktop or in-cluster. Choose your surface.',
-  lede: 'The same interface either way, compiled for one workstation or for a team that shares a cluster.',
+  title: 'Desktop or in-cluster',
 } as const;
 
 export const profiles: Profile[] = [
@@ -64,7 +63,7 @@ export const profiles: Profile[] = [
     icon: 'lucide:laptop',
     title: 'Desktop application',
     short: 'Desktop',
-    subtitle: 'MacOS, Windows, Linux',
+    subtitle: 'macOS, Windows, Linux',
     audience: 'For individual DevOps, SREs and isolated workstations.',
     tone: 'primary',
     featured: true,
@@ -141,6 +140,13 @@ export const comparison: ComparisonRow[] = [
     answers: {
       desktop: { answer: 'yes', note: 'Runs Claude Code' },
       'in-cluster': { answer: 'yes', note: 'Runs Claude Code' },
+    },
+  },
+  {
+    label: 'Extras of your own',
+    answers: {
+      desktop: { answer: 'yes', note: 'Reviewed by you, read-only' },
+      'in-cluster': { answer: 'no' },
     },
   },
   {

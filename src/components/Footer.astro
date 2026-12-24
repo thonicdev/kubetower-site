@@ -4,6 +4,13 @@ import { footerNav } from '~/config/site';
 import { project, repoLinks } from '~/config/project';
 import { withBase } from '~/lib/paths';
 
+interface Props {
+  wide?: boolean;
+}
+
+const { wide = false } = Astro.props;
+const width = wide ? 'max-w-7xl' : 'max-w-6xl';
+
 // Links into the console repository are rendered only once it is public. A
 // footer full of 404s is worse than a short footer.
 const links = [
@@ -21,7 +28,7 @@ const links = [
 
 <footer class="w-full border-t border-outline-variant/60 bg-surface-container-lowest py-8">
   <div
-    class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-on-surface-variant sm:flex-row"
+    class:list={['mx-auto flex flex-col items-center justify-between gap-4 px-6 text-xs text-on-surface-variant sm:flex-row', width]}
   >
     <div class="flex items-center gap-3">
       <Logo size={20} />
@@ -46,7 +53,7 @@ const links = [
   <!-- The hero names Lens as the product this one is an alternative to, and
        the certifications under it; each mark is its owner's, and the site
        says so wherever it is named. -->
-  <p class="mx-auto mt-4 max-w-6xl px-6 text-center text-[11px] text-on-surface-variant/70 sm:text-left">
+  <p class:list={['mx-auto mt-4 px-6 text-center text-[11px] text-on-surface-variant/70 sm:text-left', width]}>
     Lens is a trademark of Mirantis, Inc. KubeTower is not affiliated with Mirantis. CKA, CKAD, CKS and Kubestronaut are trademarks of The Linux Foundation.
   </p>
 </footer>

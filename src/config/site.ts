@@ -22,7 +22,8 @@ export interface NavLink {
 }
 
 export const primaryNav: NavLink[] = [
-  { label: 'Features', href: '/#highlights' },
+  { label: 'Features', href: '/#features' },
+  { label: 'Extras', href: '/extras' },
   { label: 'Downloads', href: '/download' },
   // The draft pointed this at the install tabs; here there is a documentation
   // section to point it at instead.

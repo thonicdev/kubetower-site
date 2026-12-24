@@ -12,6 +12,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "check:release": "node scripts/check-release.mjs",
     "sync": "astro sync",
     "lint:commits": "commitlint --from origin/main --to HEAD --verbose"
   },
@@ -26,7 +27,6 @@
     "astro": "^7.3.2",
     "photoswipe": "^5.4.4",
     "sharp": "^0.35.4",
-    "swiper": "^14.2.0",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {

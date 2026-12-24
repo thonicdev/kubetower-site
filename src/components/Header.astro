@@ -6,6 +6,11 @@ import { project } from '~/config/project';
 import { primaryNav } from '~/config/site';
 import { withBase, isWithin } from '~/lib/paths';
 
+interface Props {
+  wide?: boolean;
+}
+
+const { wide = false } = Astro.props;
 const pathname = Astro.url.pathname;
 ---
 
@@ -23,7 +28,7 @@ const pathname = Astro.url.pathname;
        came to rest short of the right edge, which is the whole of the bug
        fixed here. Naming the column makes the layout independent of which
        cells happen to be rendered. -->
-  <div class="mx-auto grid h-16 max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-6">
+  <div class:list={['mx-auto grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4', wide ? 'max-w-7xl px-4 sm:px-6' : 'max-w-6xl px-6']}>
     <a href={withBase('/')} class="group flex items-center gap-3 justify-self-start">
       <Logo size={32} class="transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3" />
       <span class="text-base font-bold tracking-tight text-white transition-colors group-hover:text-primary">

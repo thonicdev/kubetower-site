@@ -3,52 +3,44 @@
  * The download page's release pill, and the script that keeps every versioned
  * thing on the page in step with GitHub.
  *
- * The page is built with no version in it. The visitor's browser asks GitHub
- * for the newest stable release — the highest plain x.y.z tag that is neither
- * a draft nor a prerelease, compared as semver rather than by date —
- * and rewrites the pill and the asset filenames and links to match. The Helm
- * command is not among them: it names the chart's version, not the console's
- * (ChartStatus.astro). A new release therefore shows up without rebuilding the site.
+ * The page is built with the release named in release.ts, so its links work at
+ * once, with no script, and when GitHub does not answer (403 past 60 anonymous
+ * requests an hour). The visitor's browser then asks GitHub for the newest
+ * stable release - the highest plain x.y.z tag that is neither a draft nor a
+ * prerelease, compared as semver rather than by date - and rewrites the pill,
+ * the file names, their links and their sizes. A new release therefore shows
+ * up without rebuilding the site. The Helm command is not among them: it names
+ * the chart's version, not the console's (ChartStatus.astro).
+ *
+ * The sizes are GitHub's own, never typed here: without an answer there are
+ * none. A file the newest release does not carry keeps its built link.
  *
  * Links point at releases/download/<tag>/ rather than releases/latest/: GitHub's
  * "latest" is whichever release was last marked so, which need not be the
  * highest semver, and the pill and the buttons must name the same release.
- *
- * Everything versioned — the pill, the download buttons and checksum links — is
- * hidden until GitHub has answered, and stays hidden
- * if it does not (404 while the repository is private, 403 past 60 anonymous
- * requests an hour): no version is better than a made-up one.
  */
 import { repoLinks } from '~/config/project';
 import { VERSION_TOKEN } from '~/config/downloads';
+import { release } from '~/config/release';
 ---
 
-<div
+<a
+  href={`${repoLinks.releases}/tag/${release.version}`}
+  target="_blank"
+  rel="noopener noreferrer"
   data-release
   data-release-api={`${repoLinks.api}/releases?per_page=100`}
   data-release-base={repoLinks.releases}
   data-release-token={VERSION_TOKEN}
-  hidden
-  class="mt-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-surface-container px-3.5 py-1.5 text-xs text-on-surface shadow-sm"
+  class="inline-flex min-h-9 items-center gap-2 rounded-full border border-primary/30 bg-surface-container px-3.5 text-xs text-on-surface-variant transition-colors hover:border-primary/60 hover:text-white"
 >
-  <span class="h-2 w-2 animate-pulse rounded-full bg-primary"></span>
-  <span class="font-medium text-primary">Latest release: v<span data-release-version></span></span>
-  <span class="text-outline">•</span>
-  <span class="text-on-surface-variant">Released <span data-release-date></span></span>
-</div>
-
-<!-- Shown until GitHub names a public release, and so whenever it cannot:
-     without it the page reads as broken, with platform panels and no buttons. -->
-<p
-  data-release-pending
-  class="mx-auto mt-6 inline-flex max-w-xl items-center gap-2 rounded-full border border-warning/40 bg-surface-container px-3.5 py-1.5 text-xs text-on-surface shadow-sm"
->
-  <span class="h-2 w-2 rounded-full bg-warning"></span>
-  <span><span class="font-medium text-warning">Coming soon.</span> No public release yet: the downloads appear here the day it is out.</span>
-</p>
+  <span class="font-mono text-sm font-semibold text-primary" data-release-version>{release.version}</span>
+  <span data-release-date hidden></span>
+  Release notes
+</a>
 
 <script>
-  const CACHE_KEY = 'kubetower:release';
+  const CACHE_KEY = 'kubetower:release:2';
   const TTL_MS = 60 * 60 * 1000;
   const STABLE = /^v?(\d+)\.(\d+)\.(\d+)$/;
 
@@ -56,6 +48,8 @@ import { VERSION_TOKEN } from '~/config/downloads';
     tag: string;
     version: string;
     publishedAt: string;
+    /** Bytes, by file name. */
+    sizes: Record<string, number>;
   }
 
   interface GitHubRelease {
@@ -63,6 +57,7 @@ import { VERSION_TOKEN } from '~/config/downloads';
     draft?: unknown;
     prerelease?: unknown;
     published_at?: unknown;
+    assets?: { name?: unknown; size?: unknown }[];
   }
 
   /** Major, then minor, then patch: 0.10.0 is above 0.9.9. */
@@ -89,7 +84,16 @@ import { VERSION_TOKEN } from '~/config/downloads';
       if (!best || compare(parts, best.parts) > 0) {
         best = {
           parts,
-          latest: { tag: entry.tag_name, version: parts.join('.'), publishedAt: entry.published_at },
+          latest: {
+            tag: entry.tag_name,
+            version: parts.join('.'),
+            publishedAt: entry.published_at,
+            sizes: Object.fromEntries(
+              (Array.isArray(entry.assets) ? entry.assets : []).flatMap(({ name, size }) =>
+                typeof name === 'string' && typeof size === 'number' ? [[name, size]] : [],
+              ),
+            ),
+          },
         };
       }
     }
@@ -97,7 +101,7 @@ import { VERSION_TOKEN } from '~/config/downloads';
     return best?.latest ?? null;
   }
 
-  const root = document.querySelector<HTMLElement>('[data-release]');
+  const root = document.querySelector<HTMLAnchorElement>('[data-release]');
 
   if (root) {
     const endpoint = root.dataset.releaseApi ?? '';
@@ -114,25 +118,25 @@ import { VERSION_TOKEN } from '~/config/downloads';
       const date = document.querySelector<HTMLElement>('[data-release-date]');
       if (date) {
         date.textContent = new Date(latest.publishedAt).toLocaleDateString('en', {
-          month: 'long',
+          day: 'numeric',
+          month: 'short',
           year: 'numeric',
           timeZone: 'UTC',
         });
+        date.hidden = false;
       }
 
-      for (const node of document.querySelectorAll<HTMLElement>('[data-release-only]')) {
-        node.hidden = false;
-      }
-      root.hidden = false;
-      for (const node of document.querySelectorAll<HTMLElement>('[data-release-pending]')) {
-        node.hidden = true;
-      }
+      root.href = `${base}/tag/${encodeURIComponent(latest.tag)}`;
 
       for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-release-asset]')) {
         const asset = swap(link.dataset.releaseAsset ?? '');
+        const bytes = latest.sizes[asset];
+        if (bytes === undefined) continue;
         link.href = `${base}/download/${encodeURIComponent(latest.tag)}/${asset}`;
         const label = link.querySelector<HTMLElement>('[data-release-label]');
-        if (label) label.textContent = swap(label.textContent ?? '');
+        if (label) label.textContent = asset;
+        const size = link.querySelector<HTMLElement>('[data-release-size]');
+        if (size) size.textContent = `${(bytes / 1e6).toFixed(1)} MB`;
       }
     };
 
@@ -143,7 +147,7 @@ import { VERSION_TOKEN } from '~/config/downloads';
       cached = null;
     }
 
-    if (cached && typeof cached.version === 'string' && Date.now() - cached.at < TTL_MS) {
+    if (cached && typeof cached.version === 'string' && cached.sizes && Date.now() - cached.at < TTL_MS) {
       apply(cached);
     } else {
       fetch(endpoint, { headers: { Accept: 'application/vnd.github+json' } })
@@ -161,8 +165,7 @@ import { VERSION_TOKEN } from '~/config/downloads';
           }
         })
         .catch(() => {
-          /* Private repository, rate limit, or no network: the pill, the
-             download buttons and the checksum links stay hidden. */
+          /* Rate limit or no network: the page keeps the release it was built with. */
         });
     }
   }
