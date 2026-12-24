@@ -49,6 +49,10 @@ The site describes one release of the console, named in `src/config/release.ts`.
 extras with the newest release on GitHub: 0 is up to date, 1 is behind (it says
 what differs), 2 is "could not tell".
 
+`.github/workflows/release-check.yml` runs it every day, and on demand. Behind, it
+keeps one open issue up to date and closes it once the site has caught up; when it
+cannot tell, the run fails and no issue is touched.
+
 When the console releases:
 
 1. set `release.version`, and add the release at the top of `whatsNew` in

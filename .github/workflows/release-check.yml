@@ -1,0 +1,85 @@
+name: release check
+on:
+  schedule:
+    # Once a day, away from the top of the hour.
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+# Says when the site is behind the console's newest release. Behind: one open
+# issue, updated in place and closed once the site has caught up. Could not
+# tell: the run fails and no issue is touched. It never runs on a pull request.
+#
+# The script has no dependency, so nothing is installed next to a token that
+# can write issues.
+permissions: {}
+
+concurrency:
+  group: release-check
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    name: site against the newest release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    env:
+      TITLE: The site is behind the newest KubeTower release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - id: check
+        name: Compare
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          code=0
+          npm run --silent check:release >"$RUNNER_TEMP/said" 2>&1 || code=$?
+          cat "$RUNNER_TEMP/said"
+          # npm and a crash also exit 1: behind only counts when the script said so.
+          if [ "$code" = 0 ]; then
+            echo "state=current" >>"$GITHUB_OUTPUT"
+          elif [ "$code" = 1 ] && grep -q '^Behind: ' "$RUNNER_TEMP/said"; then
+            echo "state=behind" >>"$GITHUB_OUTPUT"
+          else
+            echo "::error title=Could not tell::$(tail -n 1 "$RUNNER_TEMP/said")"
+            exit 1
+          fi
+      - name: Update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          STATE: ${{ steps.check.outputs.state }}
+        run: |
+          # Only issues this workflow opened: anyone can reuse the title.
+          open=$(gh api --paginate \
+            "repos/$GH_REPO/issues?state=open&creator=github-actions%5Bbot%5D&sort=created&direction=asc&per_page=100" \
+            --jq '.[] | select(.pull_request == null and .title == env.TITLE) | .number')
+          if [ "$STATE" = current ]; then
+            for number in $open; do
+              gh issue close "$number" --comment "$(cat "$RUNNER_TEMP/said")"
+            done
+            exit 0
+          fi
+          {
+            sed -n 's/^Behind: /- /p' "$RUNNER_TEMP/said"
+            printf '\nThe steps are in the README, under "Following a release".\n'
+          } >"$RUNNER_TEMP/body"
+          read -r number _ <<<"$(echo $open)"
+          if [ -z "$number" ]; then
+            gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/body"
+          elif [ "$(gh api "repos/$GH_REPO/issues/$number" --jq .body)" != "$(cat "$RUNNER_TEMP/body")" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/body"
+          else
+            echo "Issue #$number already says so."
+          fi
