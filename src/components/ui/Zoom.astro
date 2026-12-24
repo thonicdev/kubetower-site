@@ -36,15 +36,18 @@
   });
 
   /* PhotoSwipe says it is a dialog, not which one nor that the page behind is
-     out of reach; and the page behind would still scroll. */
+     out of reach; and the page behind would still scroll. The
+     scrollbar's place is kept, or the page would move sideways. */
   lightbox.on('afterInit', () => {
     const dialog = lightbox.pswp?.element;
     dialog?.setAttribute('aria-modal', 'true');
     dialog?.setAttribute('aria-label', 'Capture, full size');
+    document.documentElement.style.scrollbarGutter = 'stable';
     document.documentElement.style.overflow = 'hidden';
   });
   lightbox.on('destroy', () => {
     document.documentElement.style.overflow = '';
+    document.documentElement.style.scrollbarGutter = '';
   });
   lightbox.init();
 </script>
