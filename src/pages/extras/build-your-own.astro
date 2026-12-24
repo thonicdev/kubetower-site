@@ -1,0 +1,22 @@
+---
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import BuildYourOwn from '~/components/extras/BuildYourOwn.astro';
+import Icon from '~/components/Icon.astro';
+import Zoom from '~/components/ui/Zoom.astro';
+import { customExtras } from '~/config/landing';
+import { withBase } from '~/lib/paths';
+---
+
+<BaseLayout wide title={customExtras.title} description={`${customExtras.title} in kubetower: ${customExtras.line}`}>
+  <div class="mx-auto max-w-7xl px-4 pt-8 pb-16 sm:px-6">
+    <a
+      href={withBase('/extras')}
+      class="mb-3 inline-flex min-h-9 items-center gap-1.5 text-sm text-on-surface-variant transition-colors hover:text-white"
+    >
+      <Icon name="lucide:arrow-left" size={15} />
+      Extras
+    </a>
+    <BuildYourOwn />
+  </div>
+  <Zoom />
+</BaseLayout>

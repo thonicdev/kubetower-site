@@ -6,7 +6,8 @@
  * Fetched client-side rather than baked in at build time so the number is
  * current between deploys — a static site rebuilt once a month would otherwise
  * show a month-old count. The trade is one request to api.github.com per
- * visitor, which is the only third-party request the site makes.
+ * visitor and per hour; the download page makes two more, for the newest
+ * release and the newest chart (ReleaseStatus.astro, ChartStatus.astro).
  *
  * The count is hidden until it arrives, and stays hidden if it does not: the
  * anonymous API returns 404 for a private repository and 403 once an IP passes

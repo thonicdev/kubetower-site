@@ -11,6 +11,7 @@ npm run dev      # http://localhost:4321/
 npm run check    # astro check — types, and every component's props
 npm run build    # static output in dist/
 npm run preview  # serve dist/ exactly as it will be served
+npm run check:release  # is the site behind the console's newest release?
 ```
 
 Node 22.22 or newer.
@@ -41,23 +42,25 @@ Tailwind v4 theme tokens — `bg-surface-container-high`, `text-on-surface-varia
 and the rest are generated from it. Nothing downstream should contain a hex
 value.
 
-## Two switches
+## Following a release
 
-`src/config/project.ts` and `src/config/release.ts` decide how much of the site
-is an offer and how much is a description.
+The site describes one release of the console, named in `src/config/release.ts`.
+`npm run check:release` compares it, the first row of What's new and the list of
+extras with the newest release on GitHub: 0 is up to date, 1 is behind (it says
+what differs), 2 is "could not tell".
 
-| Flag | While false | When true |
-| --- | --- | --- |
-| `project.repoPublic` | links into the console's repository are hidden | the header, the footer and the download page link to it |
-| `release.available` | the platform grid reads as a plan, install commands are placeholders, copy buttons are inert | the same components become a working download page |
+When the console releases:
 
-Nothing on the site points at something a visitor cannot reach. A `brew install`
-for a formula that does not exist, or a Releases link that 404s, is worse than
-saying plainly that the release has not happened — so the release-dependent UI is
-built once and gated, rather than written twice.
+1. set `release.version`, and add the release at the top of `whatsNew` in
+   `src/config/landing.ts`;
+2. redraw each extra's capture from that tag (`pnpm shots:extras` in
+   thonicdev/kubetower, `deviceScaleFactor: 2`) into
+   `src/assets/extras/<id>.png`;
+3. for a new extra, add one entry to `src/config/extras.ts` and its page to
+   `src/config/extra-pages.ts`; the build fails without the page.
 
-At release: set `release.available` to `true`, fill in `release.version`, and put
-the real command in each entry of `installMethods`.
+The download page is built with the files of `release.version`, then asks GitHub
+for the newest release, its files and their sizes in the visitor's browser.
 
 ## Links and the base path
 
@@ -118,9 +121,10 @@ route to register. Components can be imported into the prose; `~/` resolves to
 Fonts are self-hosted through Fontsource and icons are inlined as SVG at build
 time, so no asset is fetched from anywhere else.
 
-**One request leaves the page**: the header's star count, read from
-`api.github.com` by the visitor's browser so the number stays current between
-deploys. It is cached in `sessionStorage` for an hour — the anonymous API allows
+**The only requests that leave a page go to `api.github.com`**: the header's star
+count on every page, and the latest release and chart version on the download
+page. The visitor's browser reads them, so they stay current between deploys. The
+star count is cached in `sessionStorage` for an hour — the anonymous API allows
 60 requests an hour per address — and the button degrades to a plain link to the
 repository when the API cannot answer, which is what happens while the repository
 is private.

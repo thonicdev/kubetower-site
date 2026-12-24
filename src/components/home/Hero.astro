@@ -1,13 +1,13 @@
 ---
 import Icon from '../Icon.astro';
 import Certified from './Certified.astro';
-import SpecStrip from './SpecStrip.astro';
 import { hero, whatsNew } from '~/config/landing';
 import { project, repoLinks } from '~/config/project';
+import { release } from '~/config/release';
 import { withBase } from '~/lib/paths';
 ---
 
-<section class="relative mx-auto max-w-6xl px-6 pt-12 pb-6 sm:pt-16">
+<section class="relative mx-auto max-w-6xl px-6 pt-10 pb-8 sm:pt-14 sm:pb-10">
   <!-- Ambient mesh. Purely decorative, so it is hidden from assistive tech and
        stops animating when the visitor asks for less motion (global.css).
 
@@ -35,24 +35,16 @@ import { withBase } from '~/lib/paths';
   </div>
 
   <div class="relative z-10 mx-auto flex max-w-5xl flex-col items-center gap-5 text-center">
-    <p
-      class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-primary/30 bg-surface-container px-3.5 py-1.5 text-xs font-medium text-on-surface"
+    <a
+      href="#whats-new"
+      class="inline-flex min-h-9 items-center gap-2 rounded-full border border-primary/30 bg-surface-container px-3.5 text-sm text-on-surface transition-colors hover:border-primary/60 hover:text-white"
     >
-      {
-        hero.eyebrow.map((item, i) => (
-          <Fragment>
-            {i > 0 && (
-              <span class="text-outline" aria-hidden="true">
-                •
-              </span>
-            )}
-            <span class:list={[i === 0 && 'text-primary']}>{item}</span>
-          </Fragment>
-        ))
-      }
-    </p>
+      <span class="font-mono font-semibold text-primary">{release.version}</span>
+      {whatsNew.title}
+      <Icon name="lucide:arrow-down" size={14} />
+    </a>
 
-    <h1 class="text-4xl leading-[1.1] font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+    <h1 class="text-[2rem] leading-[1.1] font-bold tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
       {
         hero.titleLead.map((line, i) => (
           <Fragment>
@@ -67,9 +59,9 @@ import { withBase } from '~/lib/paths';
       </span>
     </h1>
 
-    <p class="max-w-2xl leading-relaxed text-on-surface-variant sm:text-lg">{hero.lede}</p>
+    <p class="max-w-2xl leading-relaxed text-balance text-on-surface-variant sm:text-lg">{hero.lede}</p>
 
-    <div class="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+    <div class="mt-2 flex flex-wrap items-center justify-center gap-3.5">
       <a
         href={withBase('/download')}
         class="flex items-center gap-2.5 rounded-xl bg-primary px-7 py-3.5 text-base font-semibold text-on-primary shadow-sm transition-all hover:bg-primary-fixed hover:shadow-[0_0_20px_rgba(76,215,246,0.35)] active:scale-95"
@@ -77,6 +69,19 @@ import { withBase } from '~/lib/paths';
         <Icon name="lucide:download" size={20} />
         Get kubetower
       </a>
+      {
+        hero.demoUrl && (
+          <a
+            href={hero.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2.5 rounded-xl border border-primary/40 bg-primary/10 px-7 py-3.5 text-base font-semibold text-primary transition-colors hover:bg-primary/20 active:scale-95"
+          >
+            <Icon name="lucide:play" size={19} />
+            Try the live demo
+          </a>
+        )
+      }
       {
         project.repoPublic ? (
           <a
@@ -99,25 +104,18 @@ import { withBase } from '~/lib/paths';
         )
       }
     </div>
-  </div>
 
-  <p class="relative z-10 mt-4 text-center text-sm">
-    <a
-      href="#whats-new"
-      class="inline-flex items-center gap-2 rounded-full border border-outline-variant/70 px-3 py-1 text-on-surface-variant transition-colors hover:border-primary/40 hover:text-white"
-    >
-      <span class="font-mono font-semibold text-primary">v{whatsNew.version}</span>
-      <span aria-hidden="true">·</span>
-      {whatsNew.title}
-      <Icon name="lucide:arrow-down" size={14} />
-    </a>
-  </p>
+    <ul class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-sm text-on-surface-variant">
+      {
+        hero.facts.map((fact) => (
+          <li class="flex items-center gap-1.5">
+            <Icon name="lucide:check" size={15} class="text-tertiary" />
+            {fact}
+          </li>
+        ))
+      }
+    </ul>
 
-  <div class="relative z-10 mx-auto mt-8 max-w-5xl">
-    <SpecStrip />
-  </div>
-
-  <div class="relative z-10 mx-auto mt-8 max-w-5xl">
-    <Certified />
+    <div class="mt-3"><Certified /></div>
   </div>
 </section>

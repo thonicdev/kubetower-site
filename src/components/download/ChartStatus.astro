@@ -7,10 +7,9 @@
  * console's release number is therefore never the right `--version`.
  *
  * The visitor's browser asks GitHub for the chart repository's tags and takes
- * the highest stable `kubetower-<x.y.z>`, compared as semver. The command and
- * its copy button are shown only then; until GitHub names one - no chart
- * published, a rate limit, no network - a single line says the chart is not
- * published, rather than a command that fails.
+ * the highest stable `kubetower-<x.y.z>`, compared as semver, for the
+ * `--version` line. Until GitHub names one - a rate limit, no network, no
+ * script - the command has no such line and installs the newest chart.
  */
 import { chartLinks } from '~/config/project';
 import { CHART_VERSION_TOKEN } from '~/config/downloads';
@@ -53,9 +52,6 @@ import { CHART_VERSION_TOKEN } from '~/config/downloads';
       for (const node of document.querySelectorAll<HTMLElement>('[data-chart-only]')) {
         node.hidden = false;
       }
-      for (const node of document.querySelectorAll<HTMLElement>('[data-chart-pending]')) {
-        node.hidden = true;
-      }
     };
 
     let cached: { version: string; at: number } | null = null;
@@ -82,8 +78,7 @@ import { CHART_VERSION_TOKEN } from '~/config/downloads';
           }
         })
         .catch(() => {
-          /* Rate limit or no network: the command stays hidden, the line saying
-             the chart is not published stays. */
+          /* Rate limit or no network: the command keeps no `--version`. */
         });
     }
   }

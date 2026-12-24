@@ -4,31 +4,37 @@ description: Put kubetower on your machine, the flags it takes, and how to remov
 order: 2
 ---
 
-## Get the binary
+## Get it
 
-There is no release yet. Build it from source as shown in
-[Getting started](/docs#quick-start).
+[Download](/download) the file for your system:
 
-Each release will publish one download per platform and a `checksums.txt`
-file. Check your download before running it:
+| System | File | Install |
+| --- | --- | --- |
+| macOS | `.dmg` | Drag **KubeTower** onto **Applications** |
+| Windows | `-setup.exe` | Run it: for your user only, no admin rights |
+| Windows | `-win-x64.zip` | Unzip it and run `kubetower.exe` |
+| Debian, Ubuntu | `.deb` | `sudo apt install ./<file>` |
+| Fedora, RHEL | `.rpm` | `sudo dnf install ./<file>` |
+| Any Linux | `.AppImage` | `chmod +x <file>`, then `./<file> --app` |
+
+The Windows and macOS builds are not signed yet: the
+[download page](/download) says what each system shows.
+
+## Check your download
+
+With `checksums.txt` from the same release beside it, on Linux:
 
 ```bash
 sha256sum -c checksums.txt --ignore-missing
 ```
 
-## Install it
+The download page has the commands for macOS and Windows.
 
-The binary installs itself, for your user only. It never asks for admin rights.
+## Update
 
-```bash
-./kubetower --install
-```
-
-| System | Where it goes |
-| --- | --- |
-| macOS | `~/Applications/KubeTower.app` |
-| Windows | `%LOCALAPPDATA%\Programs\KubeTower`, plus a Start menu entry |
-| Linux | `~/.local/bin/kubetower`, plus an application launcher |
+The desktop app downloads a newer release, checks its signature and installs it
+when you close it. A `.deb` or `.rpm` waits for **Restart now** in **Settings**.
+`KT_UPDATE_CHECK=off` turns this off.
 
 ## Flags
 
@@ -36,16 +42,20 @@ The binary installs itself, for your user only. It never asks for admin rights.
 | --- | --- |
 | *(none)* | Starts the console on `127.0.0.1:5823` |
 | `--app` | Opens the console in its own window |
+| `open` | Opens a signed-in window on the console already running |
 | `--no-window` | Starts the server only, opens nothing |
 | `--unattended` | No dialog, for scripts and services |
-| `--install` | Installs kubetower for your user |
+| `--install` | Installs the binary of a `.tar.gz` for your user (macOS, Linux) |
 | `--uninstall` | Removes it, keeps your settings |
-| `--reset-password` | Creates a new password, shows it once |
+| `--reset-password` | Creates a new password for the sign-in page, shows it once |
 | `--version` | Prints the version |
 | `--help` | Prints the flags |
 
-On Windows, `--app` uses a native window. On macOS and Linux it opens a Chrome
-or Edge window without tabs, or your usual browser if neither is installed.
+On Windows and macOS, `--app` uses a native window. On Linux it opens a Chrome or
+Edge window without tabs, or your usual browser if neither is installed.
+
+Most downloads do not put `kubetower` on your `PATH`: call the program by its
+full path there.
 
 ## Your data
 
@@ -65,10 +75,13 @@ kubetower **never writes to your kubeconfig**.
 
 ## Uninstall
 
-```bash
-kubetower --uninstall
-rm -rf ~/.kubetower
-```
+| Installed with | Remove it with |
+| --- | --- |
+| `.dmg` | Move **KubeTower** to the Trash |
+| `-setup.exe` | **Apps & features** |
+| `.deb` | `sudo apt remove kubetower` |
+| `.rpm` | `sudo dnf remove kubetower` |
+| `.zip`, `.AppImage` | Delete the folder or the file |
+| `--install` | `kubetower --uninstall`, by its full path if it is not on your `PATH` |
 
-On Windows, if the uninstall says so, delete
-`%LOCALAPPDATA%\Programs\KubeTower` by hand.
+Your settings stay in `~/.kubetower`. Delete that folder to remove them too.

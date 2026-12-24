@@ -4,15 +4,15 @@ description: The same console in a Docker image, with your kubeconfig mounted re
 order: 4
 ---
 
-## Build the image
+import CommandRow from '~/components/ui/CommandRow.astro';
+import { release } from '~/config/release';
 
-No image is published yet. Build it from the repository:
+## Get the image
 
-```bash
-git clone https://github.com/thonicdev/kubetower
-cd kubetower
-docker build -t kubetower:local .
-```
+<CommandRow command={`docker pull ghcr.io/thonicdev/kubetower:${release.version}`} />
+
+One tag per [release](https://github.com/thonicdev/kubetower/releases), and no
+`latest`.
 
 ## Run it
 
@@ -23,10 +23,11 @@ docker run --rm \
   -e KT_FORWARD_PORTS=30000-30031 \
   -v "$HOME/.kube:/home/kubetower/.kube:ro" \
   -v kubetower-state:/var/lib/kubetower \
-  kubetower:local
+  ghcr.io/thonicdev/kubetower:<version>
 ```
 
-Read the password in the container log, then open **http://127.0.0.1:5823**.
+Read the password in the container log, then open **http://127.0.0.1:5823** and
+sign in as `admin`.
 
 | Line | Why |
 | --- | --- |
@@ -42,7 +43,7 @@ readable by it, and `~/.aws` writable.
 
 | | |
 | --- | --- |
-| Base | Alpine, with `kubectl`, `helm`, `aws` and `claude` |
+| Base | Alpine, with `kubectl`, `helm` and `aws` |
 | User | Not root (uid 100) |
 | Port | `5823` |
 | Data | `/var/lib/kubetower` |

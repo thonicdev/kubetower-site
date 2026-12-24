@@ -1,0 +1,45 @@
+---
+/** The console's own pages: real captures, each cut to a part one can read. */
+import Capture from '../ui/Capture.astro';
+import Icon from '../Icon.astro';
+import { mosaicTitle, tiles, type Tile } from '~/config/landing';
+
+const sizes: Record<Tile['size'], { tile: string; window: string; sizes: string }> = {
+  half: { tile: 'lg:col-span-3', window: 'aspect-[16/10] lg:aspect-[16/9]', sizes: '(min-width: 1024px) 1240px, (min-width: 640px) 130vw, 150vw' },
+  third: { tile: 'lg:col-span-2', window: 'aspect-[16/10]', sizes: '(min-width: 1024px) 980px, (min-width: 640px) 135vw, 160vw' },
+};
+---
+
+<section id="features" class="mx-auto max-w-6xl scroll-mt-24 border-t border-outline-variant/50 px-6 py-16">
+  <h2 class="reveal mb-8 text-center text-3xl font-bold tracking-tight text-white sm:text-4xl">{mosaicTitle}</h2>
+
+  <ul data-gallery class="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+    {
+      tiles.map((tile, index) => (
+        <li
+          class:list={[
+            'reveal flex min-w-0 flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low transition-colors hover:border-primary/40',
+            sizes[tile.size].tile,
+            /* Five tiles: in two columns the last one takes the row. */
+            index === tiles.length - 1 && 'sm:max-lg:col-span-2',
+          ]}
+        >
+          <Capture
+            image={tile.image}
+            alt={tile.alt}
+            crop={tile.crop}
+            sizes={sizes[tile.size].sizes}
+            class={`border-b border-outline-variant ${sizes[tile.size].window} ${index === tiles.length - 1 ? 'sm:max-lg:aspect-[16/6] sm:max-lg:[&_img]:w-[190%]!' : ''}`}
+          />
+          <div class="flex items-start gap-3 px-4 py-3.5">
+            <Icon name={tile.icon} size={18} class="mt-0.5 shrink-0 text-primary" />
+            <div class="min-w-0">
+              <h3 class="text-base leading-snug font-semibold text-white">{tile.title}</h3>
+              <p class="text-sm text-on-surface-variant">{tile.line}</p>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

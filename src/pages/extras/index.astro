@@ -1,0 +1,37 @@
+---
+/** Every extra of the release, in the order of the groups, then the one you build. */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import ExtraCard from '~/components/ExtraCard.astro';
+import { extraCapture, extraGroups, extras, extrasIntro } from '~/config/extras';
+import { customExtras } from '~/config/landing';
+
+const groups = extraGroups.map(({ id }) => id);
+const sorted = [...extras].sort((a, b) => groups.indexOf(a.group) - groups.indexOf(b.group));
+const sizes = '(min-width: 1024px) 380px, 50vw';
+---
+
+<BaseLayout title="Extras" description={`The ${extras.length} extras built into kubetower: ${extras.map((extra) => extra.name).join(', ')}.`}>
+  <div class="mx-auto max-w-6xl px-6 pt-10 pb-20">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+      <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">{extrasIntro.title}</h1>
+      <ul class="flex flex-wrap gap-2">
+        {
+          extrasIntro.badges.map((badge) => (
+            <li class="rounded-full border border-outline-variant bg-surface-container-low px-2.5 py-0.5 text-xs text-on-surface-variant">
+              {badge}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <ul class="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+      {
+        sorted.map((extra) => (
+          <ExtraCard href={`/extras/${extra.id}`} name={extra.name} line={extra.line} image={extraCapture(extra.id)} {sizes} level={2} />
+        ))
+      }
+      <ExtraCard href={customExtras.path} name={customExtras.title} line={customExtras.line} image={customExtras.page.image} {sizes} level={2} />
+    </ul>
+  </div>
+</BaseLayout>

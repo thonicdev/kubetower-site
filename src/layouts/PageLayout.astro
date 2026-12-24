@@ -11,12 +11,13 @@ interface Props {
   eyebrow?: string;
   heading: string;
   lede?: string;
+  unlisted?: boolean;
 }
 
-const { title, description, eyebrow, heading, lede } = Astro.props;
+const { title, description, eyebrow, heading, lede, unlisted } = Astro.props;
 ---
 
-<BaseLayout {title} {description}>
+<BaseLayout {title} {description} {unlisted}>
   <div class="relative overflow-hidden border-b border-outline-variant/50">
     <div
       class="pointer-events-none absolute -top-32 left-1/2 h-[320px] w-[720px] -translate-x-1/2 rounded-full bg-primary/10 blur-[140px]"

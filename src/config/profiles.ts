@@ -54,8 +54,7 @@ export interface Profile {
 }
 
 export const profilesIntro = {
-  title: 'Desktop or in-cluster. Choose your surface.',
-  lede: 'The same interface either way, compiled for one workstation or for a team that shares a cluster.',
+  title: 'Desktop or in-cluster',
 } as const;
 
 export const profiles: Profile[] = [
@@ -64,7 +63,7 @@ export const profiles: Profile[] = [
     icon: 'lucide:laptop',
     title: 'Desktop application',
     short: 'Desktop',
-    subtitle: 'MacOS, Windows, Linux',
+    subtitle: 'macOS, Windows, Linux',
     audience: 'For individual DevOps, SREs and isolated workstations.',
     tone: 'primary',
     featured: true,
@@ -85,7 +84,7 @@ export const profiles: Profile[] = [
     cta: {
       label: 'Copy the Helm command',
       icon: 'lucide:copy',
-      copy: 'helm install kubetower oci://ghcr.io/thonicdev/charts/kubetower',
+      copy: 'helm install kubetower oci://ghcr.io/thonicdev/charts/kubetower --namespace kubetower --create-namespace',
     },
   },
 ];
@@ -123,14 +122,14 @@ export const comparison: ComparisonRow[] = [
     label: 'Your own permissions apply',
     answers: {
       desktop: { answer: 'yes', note: 'Your kubeconfig' },
-      'in-cluster': { answer: 'yes', note: 'Your roles and bindings' },
+      'in-cluster': { answer: 'yes', note: 'Your roles and bindings, with single sign-on' },
     },
   },
   {
     label: 'Port forwarding',
     answers: {
       desktop: { answer: 'yes' },
-      'in-cluster': { answer: 'partial', note: 'Through the ingress only' },
+      'in-cluster': { answer: 'no' },
     },
   },
   {
@@ -140,7 +139,14 @@ export const comparison: ComparisonRow[] = [
     label: 'Assistant terminal',
     answers: {
       desktop: { answer: 'yes', note: 'Runs Claude Code' },
-      'in-cluster': { answer: 'yes', note: 'Runs Claude Code' },
+      'in-cluster': { answer: 'no' },
+    },
+  },
+  {
+    label: 'Extras of your own',
+    answers: {
+      desktop: { answer: 'yes', note: 'Reviewed by you, read-only' },
+      'in-cluster': { answer: 'no' },
     },
   },
   {
@@ -154,7 +160,7 @@ export const comparison: ComparisonRow[] = [
     label: 'Exec into a container',
     answers: {
       desktop: { answer: 'yes' },
-      'in-cluster': { answer: 'yes' },
+      'in-cluster': { answer: 'partial', note: 'Off until the chart allows it' },
     },
   },
 ];

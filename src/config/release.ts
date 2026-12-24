@@ -1,23 +1,9 @@
-import { project } from './project';
-
 /**
- * The strip under the hero's buttons.
- *
- * Facts a visitor can check, never a measured figure: there is no public build
- * to measure yet. A startup time or a memory figure comes back here only once
- * it has been measured on a released binary, with the measurement kept.
+ * The console release this site describes: its captures, its extras and its
+ * news. `npm run check:release` fails when GitHub has a newer one, so the site
+ * cannot fall behind unnoticed. The download page is built with its files, then
+ * asks GitHub for the newest release in the visitor's browser.
  */
-export interface Spec {
-  label: string;
-  value: string;
-  /** Which accent the leading dot takes. */
-  tone: 'primary' | 'tertiary' | 'secondary' | 'neutral';
-  /** Marks the dot as live, the way the design's first stat pulses. */
-  pulse?: boolean;
-}
-
-export const specs: Spec[] = [
-  { label: 'Price', value: 'Free, no paid tier', tone: 'primary', pulse: true },
-  { label: 'Telemetry', value: 'None', tone: 'tertiary' },
-  { label: 'License', value: project.license, tone: 'neutral' },
-];
+export const release = {
+  version: '0.9.2',
+} as const;

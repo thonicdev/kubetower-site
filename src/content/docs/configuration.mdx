@@ -19,7 +19,9 @@ full list, with comments, is
 | `KT_SESSION_MAX` | `2160h` | Signs you out after this long, used or not |
 | `KT_SESSION_SECRET` | *(stored in `credentials.json`)* | Session key, 32 characters or more. Change it to sign everyone out |
 
-There is no way to run without signing in.
+The password is for a container, or for a console reached over the network. On
+your machine the window opens already signed in. In a container or in a
+cluster, there is no way to run without signing in.
 
 ## Network
 
@@ -62,7 +64,7 @@ Pod logs may contain secrets. Think twice before turning `KT_ARCHIVE_LOGS` on.
 
 | Variable | Default | What |
 | --- | --- | --- |
-| `KT_UPDATE_CHECK` | on | Check GitHub for a new version once a day |
+| `KT_UPDATE_CHECK` | on | On the desktop, check GitHub for a new version, download it and install it |
 | `KT_DIAG` | on | Print a short report about the machine at start |
 
 ## Health checks
