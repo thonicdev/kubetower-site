@@ -28,7 +28,13 @@ const { command, placeholder = 'Available at v0', copyLabel = 'Copy', class: cla
     command ? (
       <code class="min-w-0 select-all break-words text-primary">
         <span class="mr-2 select-none font-bold text-on-surface-variant">$</span>
-        {command}
+        {/* A flag is never cut at one of its hyphens. */}
+        {command.split(' ').map((word, i) => (
+          <>
+            {i > 0 && ' '}
+            <span class:list={[word.startsWith('-') && 'whitespace-nowrap']}>{word}</span>
+          </>
+        ))}
       </code>
     ) : (
       <span class="truncate text-on-surface-variant/70">
