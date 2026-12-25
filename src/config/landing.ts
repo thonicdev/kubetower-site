@@ -79,6 +79,13 @@ export const whatsNew = {
   title: "What's new",
   releases: [
     {
+      version: '0.10.1',
+      date: '2026-12-26',
+      icon: 'lucide:tablet',
+      title: "Kafka Explorer's names in full on a tablet",
+      points: ['Groups and topics', 'Small windows too'],
+    },
+    {
       version: '0.10.0',
       date: '2026-12-25',
       icon: 'lucide:messages-square',
@@ -91,13 +98,6 @@ export const whatsNew = {
       icon: 'lucide:database',
       title: 'Postgres opens the database your app declares',
       points: ['Tables and statistics', 'Databases to pick from'],
-    },
-    {
-      version: '0.9.1',
-      date: '2026-12-22',
-      icon: 'lucide:smartphone',
-      title: 'Lists, logs and dialogs a finger can use',
-      points: ['Full-height logs', 'Signed console image'],
     },
   ],
   changelog: `${project.repoUrl}/blob/${release.version}/CHANGELOG.md`,
