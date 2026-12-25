@@ -222,7 +222,7 @@ const pages: Record<string, ExtraPage> = {
       },
       {
         title: 'Messages, when you allow it',
-        line: 'Off by default, turned on per cluster.',
+        line: 'Off by default.',
         image: shot('kafka/messages'),
         alt: 'The newest messages of a topic with their time, partition, offset, key and value.',
         crop: { zoom: 100, y: 9 },
