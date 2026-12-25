@@ -17,10 +17,11 @@ import { withBase } from '~/lib/paths';
        widens the layout viewport, which is the containing block a fixed header
        sizes itself against. Measured 2026-09-21 at 390px: the document came
        out 575px wide and the header with it. The orbs are blurred by 110-140px,
-       so capping the box costs nothing visible. -->
+       so capping the box costs nothing visible. The first one stops at 90%:
+       its animation enlarges it by a tenth. -->
   <div aria-hidden="true">
     <div
-      class="pointer-events-none absolute -top-16 left-1/2 h-[360px] w-[760px] max-w-full -translate-x-1/2 animate-glow-mesh rounded-full bg-primary/15 blur-[140px]"
+      class="pointer-events-none absolute -top-16 left-1/2 h-[360px] w-[760px] max-w-[90%] -translate-x-1/2 animate-glow-mesh rounded-full bg-primary/15 blur-[140px]"
     >
     </div>
     <div

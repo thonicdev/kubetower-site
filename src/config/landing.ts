@@ -79,6 +79,13 @@ export const whatsNew = {
   title: "What's new",
   releases: [
     {
+      version: '0.10.0',
+      date: '2026-12-25',
+      icon: 'lucide:messages-square',
+      title: 'Kafka Explorer: topics, groups and their lag',
+      points: ['Messages, off by default', 'KafkaUsers and ACLs'],
+    },
+    {
       version: '0.9.2',
       date: '2026-12-23',
       icon: 'lucide:database',
@@ -91,13 +98,6 @@ export const whatsNew = {
       icon: 'lucide:smartphone',
       title: 'Lists, logs and dialogs a finger can use',
       points: ['Full-height logs', 'Signed console image'],
-    },
-    {
-      version: '0.9.0',
-      date: '2026-12-19',
-      icon: 'lucide:blocks',
-      title: 'Custom extras, built with your assistant',
-      points: ['Reviewed before install', 'Desktop'],
     },
   ],
   changelog: `${project.repoUrl}/blob/${release.version}/CHANGELOG.md`,
