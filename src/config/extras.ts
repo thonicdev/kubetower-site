@@ -61,6 +61,14 @@ export const extras: Extra[] = [
     alt: 'Nine Redis and Valkey deployments as cards, one degraded and one down, each with its version and replicas.',
   },
   {
+    id: 'kafka',
+    group: 'data',
+    icon: 'lucide:messages-square',
+    name: 'Kafka Explorer',
+    line: 'Topics, consumer lag and messages, read-only.',
+    alt: 'Four Kafka clusters as cards, one not ready and one paused, each with its version, brokers, controllers and listeners.',
+  },
+  {
     id: 'storage',
     group: 'data',
     icon: 'lucide:hard-drive',

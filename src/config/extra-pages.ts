@@ -202,6 +202,43 @@ const pages: Record<string, ExtraPage> = {
       { use: 'With a password', rights: [{ verb: 'get', resources: ['secrets'] }] },
     ],
   },
+  kafka: {
+    aspect: '1280 / 400',
+    requires: 'Strimzi operator',
+    points: [
+      {
+        title: 'Topics and brokers',
+        line: 'Under-replicated partitions, size, disk.',
+        image: shot('kafka/topics'),
+        alt: 'The topics of one cluster with their partitions and size, two of them under-replicated.',
+        crop: { zoom: 100, y: 19 },
+      },
+      {
+        title: 'Groups and their lag',
+        line: 'In all, and on each partition.',
+        image: shot('kafka/groups'),
+        alt: 'Five consumer groups with their state, members, topics and lag, three of them behind.',
+        crop: { zoom: 100, y: 14 },
+      },
+      {
+        title: 'Messages, when you allow it',
+        line: 'Off by default, turned on per cluster.',
+        image: shot('kafka/messages'),
+        alt: 'The newest messages of a topic with their time, partition, offset, key and value.',
+        crop: { zoom: 100, y: 9 },
+      },
+    ],
+    rights: [
+      { verb: 'list', resources: ['kafkas', 'kafkanodepools', 'kafkatopics', 'kafkausers'], group: 'kafka.strimzi.io' },
+      { verb: 'list', resources: ['pods'] },
+      { verb: 'list', resources: ['customresourcedefinitions'], group: 'apiextensions.k8s.io' },
+    ],
+    optional: [
+      { use: 'Open a cluster', rights: [{ verb: 'create', resources: ['pods/portforward'] }] },
+      { use: 'As a KafkaUser', rights: [{ verb: 'get', resources: ['secrets'] }] },
+    ],
+    note: 'Kubernetes’ view role does not grant kafka.strimzi.io.',
+  },
   storage: {
     points: [
       {
