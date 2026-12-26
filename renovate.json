@@ -2,7 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
     "Renovate runs self-hosted, once a night, with the operator's token: every branch it pushes is authored by the operator, which is what R1 asks of a product repository. Do not set a bot gitAuthor here.",
-    "Every merge to main deploys the site (deploy.yml), so updates arrive grouped, on Monday morning: a few deploys a week rather than one per package."
+    "Every merge to main deploys the site (deploy.yml), so updates arrive grouped, on Monday morning: a few deploys a week rather than one per package.",
+    "npm stays below 12 for lockfile updates: npm 12 defaults to `allow-remote = none` and refuses the tarball of @tailwindcss/oxide-wasm32-wasi (a package with bundleDependencies), so every Tailwind update failed with EALLOWREMOTE. Renovate only: CI and local machines keep the npm of their Node."
   ],
   "extends": ["config:recommended"],
   "timezone": "Europe/Paris",
@@ -14,6 +15,7 @@
   "prHourlyLimit": 0,
   "rebaseWhen": "conflicted",
   "minimumReleaseAge": "3 days",
+  "constraints": { "npm": "<12" },
   "internalChecksFilter": "strict",
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
