@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.3.0](https://github.com/thonicdev/kubetower-site/compare/v0.2.1...v0.3.0) (2026-12-26)
+
+
+### Features
+
+* **home:** describe console 0.10.0 and give the kafka explorer its page ([#28](https://github.com/thonicdev/kubetower-site/issues/28)) ([ae17a3f](https://github.com/thonicdev/kubetower-site/commit/ae17a3fcee6abb01fbea0b778e1800519b133cab))
+* **home:** describe console 0.10.1 ([#30](https://github.com/thonicdev/kubetower-site/issues/30)) ([a3d206b](https://github.com/thonicdev/kubetower-site/commit/a3d206bcedac7d5f3852efa4827a3804cbd74e25))
+* **home:** lead to the live demo ([#26](https://github.com/thonicdev/kubetower-site/issues/26)) ([a84be2d](https://github.com/thonicdev/kubetower-site/commit/a84be2d3bf9966964f4fe5d34cfb4189595dfe8f))
+* **home:** link the hero to 0.6.0 and redraw thirteen extras ([#16](https://github.com/thonicdev/kubetower-site/issues/16)) ([3a02064](https://github.com/thonicdev/kubetower-site/commit/3a02064ee12f60c74a6d48ab639cebc62def2f06)), refs [#15](https://github.com/thonicdev/kubetower-site/issues/15)
+* **home:** refresh the site for 0.9.2 and give every extra its page ([#22](https://github.com/thonicdev/kubetower-site/issues/22)) ([a913fd6](https://github.com/thonicdev/kubetower-site/commit/a913fd68a4f818a9981205122a1e70355fb2b74b))
+* link the console's repository now that it is public ([#2](https://github.com/thonicdev/kubetower-site/issues/2)) ([8d5ea6c](https://github.com/thonicdev/kubetower-site/commit/8d5ea6c13b1275985dcfb976bbe51e258f903bb8))
+
+
+### Bug Fixes
+
+* **content:** spell security center as the console does ([#18](https://github.com/thonicdev/kubetower-site/issues/18)) ([139725b](https://github.com/thonicdev/kubetower-site/commit/139725b36cccb3b5ab2bba76b318403435e04d41)), refs [#17](https://github.com/thonicdev/kubetower-site/issues/17)
+* **deps:** keep renovate on npm 11 for lockfile updates ([#9](https://github.com/thonicdev/kubetower-site/issues/9)) ([26cce10](https://github.com/thonicdev/kubetower-site/commit/26cce103e911f4eaa51f9c3c06f7a14bc6517bfd)), refs [#8](https://github.com/thonicdev/kubetower-site/issues/8)
+* **deps:** update astro to 7.4.7 ([#19](https://github.com/thonicdev/kubetower-site/issues/19)) ([f7e5f4b](https://github.com/thonicdev/kubetower-site/commit/f7e5f4b3fd72b7f3ecc31a96bb3f487b546bd5f0)), refs [#5](https://github.com/thonicdev/kubetower-site/issues/5)
+
 ## [0.2.1](https://github.com/thonicdev/kubetower-site/compare/v0.2.0...v0.2.1) (2026-11-18)
 
 
