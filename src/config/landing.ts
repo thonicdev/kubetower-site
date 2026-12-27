@@ -79,6 +79,13 @@ export const whatsNew = {
   title: "What's new",
   releases: [
     {
+      version: '0.10.2',
+      date: '2026-12-27',
+      icon: 'lucide:key-round',
+      title: 'AWS keys no longer shown in an error',
+      points: ['Security fix', 'credential_process profiles'],
+    },
+    {
       version: '0.10.1',
       date: '2026-12-26',
       icon: 'lucide:tablet',
@@ -91,13 +98,6 @@ export const whatsNew = {
       icon: 'lucide:messages-square',
       title: 'Kafka Explorer: topics, groups and their lag',
       points: ['Messages, off by default', 'KafkaUsers and ACLs'],
-    },
-    {
-      version: '0.9.2',
-      date: '2026-12-23',
-      icon: 'lucide:database',
-      title: 'Postgres opens the database your app declares',
-      points: ['Tables and statistics', 'Databases to pick from'],
     },
   ],
   changelog: `${project.repoUrl}/blob/${release.version}/CHANGELOG.md`,
