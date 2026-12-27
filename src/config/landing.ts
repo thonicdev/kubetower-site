@@ -82,8 +82,8 @@ export const whatsNew = {
       version: '0.10.2',
       date: '2026-12-27',
       icon: 'lucide:key-round',
-      title: 'Short, clear errors for AWS profiles',
-      points: ['credential_process programs', 'AWS sign-in portal'],
+      title: 'AWS keys no longer shown in an error',
+      points: ['Security fix', 'credential_process profiles'],
     },
     {
       version: '0.10.1',
