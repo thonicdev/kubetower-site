@@ -50,7 +50,7 @@ export const extras: Extra[] = [
     icon: 'lucide:database',
     name: 'Postgres (CNPG)',
     line: 'Primary, replicas, failovers and backups.',
-    alt: 'Nine CloudNativePG clusters as cards, each with its instances ready, its replicas, its last backup and its certificates.',
+    alt: 'Nine CloudNativePG clusters, each drawn with one plate per instance, the ones in trouble first, with its last backup.',
   },
   {
     id: 'redis',
@@ -66,7 +66,7 @@ export const extras: Extra[] = [
     icon: 'lucide:messages-square',
     name: 'Kafka Explorer',
     line: 'Topics, consumer lag and messages, read-only.',
-    alt: 'Four Kafka clusters as cards, one not ready and one paused, each with its version, brokers, controllers and listeners.',
+    alt: 'Four Kafka clusters, each drawn with one plate per broker, the one not ready first, one paused, with their versions.',
   },
   {
     id: 'storage',

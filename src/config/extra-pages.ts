@@ -107,7 +107,7 @@ const pages: Record<string, ExtraPage> = {
     ],
   },
   cnpg: {
-    aspect: '1280 / 590',
+    aspect: '800 / 450',
     requires: 'CloudNativePG operator',
     points: [
       {
@@ -162,7 +162,7 @@ const pages: Record<string, ExtraPage> = {
     note: 'Kubernetes’ view role does not grant postgresql.cnpg.io.',
   },
   redis: {
-    aspect: '1280 / 600',
+    aspect: '800 / 418',
     requires: 'Redis or Valkey',
     points: [
       {
@@ -203,7 +203,7 @@ const pages: Record<string, ExtraPage> = {
     ],
   },
   kafka: {
-    aspect: '1280 / 400',
+    aspect: '800 / 312',
     requires: 'Strimzi operator',
     points: [
       {
