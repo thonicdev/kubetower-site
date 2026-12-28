@@ -114,8 +114,8 @@ const pages: Record<string, ExtraPage> = {
         title: 'Primary and replicas',
         line: 'Each standby’s lag, on a click.',
         image: shot('cnpg/lag'),
-        alt: 'A primary and two streaming replicas, one line each, with the lag of each replica and how full its disk is.',
-        crop: { zoom: 120 },
+        alt: 'A primary and two streaming replicas, one line each, with the replay, flush and write lag of each replica.',
+        crop: { zoom: 190 },
       },
       {
         title: 'Backups and certificates',
@@ -211,14 +211,14 @@ const pages: Record<string, ExtraPage> = {
         line: 'Under-replicated partitions, size, disk.',
         image: shot('kafka/topics'),
         alt: 'The brokers of one cluster with their disks, then its topics with their partitions and size, two under-replicated ones first.',
-        crop: { zoom: 100, y: 19 },
+        crop: { zoom: 100, y: 8 },
       },
       {
         title: 'Groups and their lag',
         line: 'In all, and on each partition.',
         image: shot('kafka/groups'),
         alt: 'Five consumer groups with their state, members, topics and lag, three of them behind.',
-        crop: { zoom: 100, y: 14 },
+        crop: { zoom: 100, y: 11 },
       },
       {
         title: 'Messages, when you allow it',
@@ -260,7 +260,7 @@ const pages: Record<string, ExtraPage> = {
         line: 'Its volume, its class, its snapshots.',
         image: shot('storage/claim-tab'),
         alt: 'A claim 92 % full with its volume, its reclaim policy and its last three snapshots.',
-        crop: { zoom: 125 },
+        crop: { zoom: 134 },
       },
     ],
     rights: [
