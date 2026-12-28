@@ -300,7 +300,7 @@ const pages: Record<string, ExtraPage> = {
         line: 'Rollouts, edits and nodes, on one timeline.',
         image: extraCapture('events'),
         alt: 'A one-hour timeline: the warnings as bars, then node events and changes above the warnings of each workload.',
-        crop: { zoom: 190, y: 52 },
+        crop: { zoom: 190, x: 47, y: 52 },
       },
       {
         title: 'On the pod itself',
