@@ -435,11 +435,12 @@ function find(wanted: string): unknown {
 /* ---- the shell around the pages --------------------------------------------------------------------------------- */
 
 const MENU: Array<[key: string, label: string, slugs: string[]]> = [
+  ['cluster', 'Cluster', ['nodes', 'namespaces', 'events', 'helm']],
   ['workloads', 'Workloads', ['pods', 'deployments', 'statefulsets', 'daemonsets', 'replicasets', 'jobs', 'cronjobs']], ['network', 'Network', ['services', 'ingresses', 'ingressclasses']],
-  ['configuration', 'Configuration', ['configmaps', 'secrets', 'horizontalpodautoscalers']], ['access-control', 'Access Control', ['serviceaccounts']], ['storage', 'Storage', ['persistentvolumeclaims', 'persistentvolumes', 'storageclasses']], ['cluster', 'Cluster', ['nodes', 'namespaces', 'events', 'helm']],
+  ['configuration', 'Configuration', ['configmaps', 'secrets', 'horizontalpodautoscalers']], ['access-control', 'Access Control', ['serviceaccounts']], ['storage', 'Storage', ['persistentvolumeclaims', 'persistentvolumes', 'storageclasses']],
 ];
 export const nav = (extras: Array<{ text: string; href: string }>): unknown => ok({ groups: [
-  ...MENU.map(([key, label, slugs]) => ({ key, label, deferred: false, items: slugs.map((slug) => at(slug === 'helm' ? 'Helm releases' : titles[slug]?.[2] ?? slug, page(slug))) })),
+  ...MENU.map(([key, label, slugs]) => ({ key, label, deferred: false, items: [...(key === 'cluster' ? [at('Overview', `/c/${CLUSTER}`)] : []), ...slugs.map((slug) => at(slug === 'helm' ? 'Helm releases' : titles[slug]?.[2] ?? slug, page(slug)))] })),
   { key: 'extra', label: 'Extra', deferred: false, items: extras },
 ] });
 
