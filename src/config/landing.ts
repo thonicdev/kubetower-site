@@ -80,7 +80,7 @@ export const whatsNew = {
   releases: [
     {
       version: '0.12.0',
-      date: '2026-12-28',
+      date: '2026-12-29',
       icon: 'lucide:panels-top-left',
       title: 'A page for each heading of the menu',
       points: ['Seven extras drawn anew', 'KubeAdjust applies a suggestion'],
