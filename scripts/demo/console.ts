@@ -435,13 +435,37 @@ function find(wanted: string): unknown {
 /* ---- the shell around the pages --------------------------------------------------------------------------------- */
 
 const MENU: Array<[key: string, label: string, slugs: string[]]> = [
-  ['workloads', 'Workloads', ['pods', 'deployments', 'statefulsets', 'daemonsets', 'replicasets', 'jobs', 'cronjobs', 'horizontalpodautoscalers']], ['network', 'Network', ['services', 'ingresses', 'ingressclasses']],
-  ['config', 'Configuration', ['configmaps', 'secrets', 'serviceaccounts', 'helm']], ['storage', 'Storage', ['persistentvolumeclaims', 'persistentvolumes', 'storageclasses']], ['cluster', 'Cluster', ['nodes', 'namespaces', 'events']],
+  ['workloads', 'Workloads', ['pods', 'deployments', 'statefulsets', 'daemonsets', 'replicasets', 'jobs', 'cronjobs']], ['network', 'Network', ['services', 'ingresses', 'ingressclasses']],
+  ['configuration', 'Configuration', ['configmaps', 'secrets', 'horizontalpodautoscalers']], ['access-control', 'Access Control', ['serviceaccounts']], ['storage', 'Storage', ['persistentvolumeclaims', 'persistentvolumes', 'storageclasses']], ['cluster', 'Cluster', ['nodes', 'namespaces', 'events', 'helm']],
 ];
 export const nav = (extras: Array<{ text: string; href: string }>): unknown => ok({ groups: [
   ...MENU.map(([key, label, slugs]) => ({ key, label, deferred: false, items: slugs.map((slug) => at(slug === 'helm' ? 'Helm releases' : titles[slug]?.[2] ?? slug, page(slug))) })),
   { key: 'extra', label: 'Extra', deferred: false, items: extras },
 ] });
+
+/* ---- the pages of the menu's headings ------------------------------------------------------------------------------ */
+
+const PAGES = ['workloads', 'network', 'configuration', 'access-control', 'storage'];
+/** One kind's figures, its count the list's: what is wrong is what the cluster's page says is wrong. */
+function figure(kind: string, within: string[]): unknown {
+  const listed = all(kind).filter((obj) => within.length === 0 || obj.ns === undefined || within.includes(obj.ns));
+  const many = (word: string, tone: string, wrong: Obj[]) => (wrong.length === 0 ? [] : [{ count: wrong.length, word, tone }]);
+  const wrong = kind === 'pods' ? [
+    ...many('CrashLoopBackOff', 'bad', listed.filter((obj) => obj.pod?.status === 'CrashLoopBackOff')),
+    ...many('not ready', 'warn', listed.filter((obj) => obj.pod?.status === 'Running' && !obj.pod.ready)),
+  ] : kind === 'deployments' ? many('unavailable', 'bad', listed.filter((obj) => cellOf(obj.cells[2]).tone !== 'ok')) : [];
+  const note = kind === 'persistentvolumes' || kind === 'persistentvolumeclaims' ? `${String(listed.length)} bound` : undefined;
+  return ok({ total: listed.length, more: false, wrong, ...(note === undefined || listed.length === 0 ? {} : { note }) });
+}
+const figuresOf = (slugs: string[], within: string[]) => Object.fromEntries(slugs.filter((kind) => titles[kind] !== undefined).map((kind) => [kind, figure(kind, within)]));
+
+function group(key: string, within: string[]): unknown {
+  const heading = PAGES.includes(key) ? MENU.find(([one]) => one === key) : undefined;
+  if (heading === undefined) return { state: 'absent', reason: { code: 'no_such_object', message: `no page for "${key}"` } };
+  const { trouble } = (overview() as { data: { trouble: { items: Array<{ scope: { text: string } }> } } }).data;
+  const rows = key === 'workloads' ? trouble.items.filter((one) => within.length === 0 || within.includes(one.scope.text)) : [];
+  return ok({ collectedAt: new Date().toISOString(), kinds: figuresOf(heading[2], within), trouble: items(rows), partial: false });
+}
 
 /** What the console's own server would answer, or undefined where it knows nothing. */
 export function consoleAnswer(path: string, params: URLSearchParams): unknown {
@@ -454,6 +478,8 @@ export function consoleAnswer(path: string, params: URLSearchParams): unknown {
   const about = (answer: (obj: Obj) => unknown): unknown => { const obj = asked(); return obj === undefined ? gone(params.get('kind') ?? '', params.get('name') ?? '') : answer(obj); };
   switch (first) {
     case 'overview': return overview();
+    case 'groups': return rest.length === 1 ? group(rest[0] as string, params.getAll('namespace')) : undefined;
+    case 'figures': return ok({ collectedAt: new Date().toISOString(), kinds: figuresOf(params.getAll('kind'), params.getAll('namespace')) });
     case 'find': return find(params.get('name') ?? '');
     case 'namespaces': return items(NAMESPACES.map((name) => ({ name })));
     case 'manifest': return rest.length === 0 ? about(manifest) : undefined;

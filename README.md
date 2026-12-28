@@ -77,7 +77,7 @@ edited by hand. Its sources are in `scripts/demo/`.
 
 ```bash
 git -C ../kubetower fetch --tags
-npm run build:demo -- ../kubetower 0.11.1
+npm run build:demo -- ../kubetower 0.12.0
 ```
 
 The command builds a throwaway copy of the tag, runs the consistency tests of the

@@ -653,8 +653,8 @@ const pages: Record<string, ExtraPage> = {
         crop: { zoom: 240, y: 61 },
       },
       {
-        title: 'The commands',
-        line: 'Written for you to run.',
+        title: 'Apply, or copy',
+        line: 'After a dry run, or as a command.',
         image: shot('kubeadjust/namespace'),
         alt: 'Three suggestions for a namespace, each with its kubectl set resources command.',
         crop: { zoom: 320, x: 68, y: 27 },
@@ -674,6 +674,15 @@ const pages: Record<string, ExtraPage> = {
         rights: [
           { verb: 'list', resources: ['deployments', 'statefulsets', 'daemonsets'], group: 'apps' },
           { verb: 'list', resources: ['cronjobs'], group: 'batch' },
+        ],
+      },
+      {
+        use: 'Apply a suggestion',
+        rights: [
+          { verb: 'get', resources: ['deployments', 'statefulsets', 'daemonsets', 'replicasets'], group: 'apps' },
+          { verb: 'patch', resources: ['deployments', 'statefulsets', 'daemonsets', 'replicasets'], group: 'apps' },
+          { verb: 'get', resources: ['cronjobs'], group: 'batch' },
+          { verb: 'patch', resources: ['cronjobs'], group: 'batch' },
         ],
       },
       {

@@ -79,6 +79,13 @@ export const whatsNew = {
   title: "What's new",
   releases: [
     {
+      version: '0.12.0',
+      date: '2026-12-28',
+      icon: 'lucide:panels-top-left',
+      title: 'A page for each heading of the menu',
+      points: ['Seven extras drawn anew', 'KubeAdjust applies a suggestion'],
+    },
+    {
       version: '0.11.1',
       date: '2026-12-28',
       icon: 'lucide:layout-grid',
@@ -91,13 +98,6 @@ export const whatsNew = {
       icon: 'lucide:layout-dashboard',
       title: 'What needs a look comes first',
       points: ['Kafka, Postgres and events redrawn', 'Find an object by its name'],
-    },
-    {
-      version: '0.10.2',
-      date: '2026-12-27',
-      icon: 'lucide:key-round',
-      title: 'AWS keys no longer shown in an error',
-      points: ['Security fix', 'credential_process profiles'],
     },
   ],
   changelog: `${project.repoUrl}/blob/${release.version}/CHANGELOG.md`,

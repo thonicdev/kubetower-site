@@ -97,6 +97,20 @@ describe('the pages agree', () => {
     expect(ask(`${api}/find?name=api`).data).toMatchObject({ more: true });
     expect(ask(`${api}/find?name=nothing-like-this`).data.items).toEqual([]);
   });
+  it('a heading of the menu counts what its lists hold, and names what the overview does', () => {
+    const groups: any[] = ask(`${api}/nav`).data.groups;
+    for (const key of ['workloads', 'network', 'configuration', 'access-control', 'storage']) {
+      const page = ask(`${api}/groups/${key}`).data;
+      const menu = groups.find((one) => one.key === key).items.map((one: any) => one.href.split('/').at(-1));
+      expect(Object.keys(page.kinds)).toEqual(menu);
+      for (const [kind, one] of Object.entries<any>(page.kinds)) expect(one.data.total, kind).toBe(rows(kind).length);
+      expect(page.trouble.items ?? []).toHaveLength(key === 'workloads' ? data.trouble.items.length : 0);
+    }
+    const { kinds: shop } = ask(`${api}/groups/workloads?namespace=shop`).data;
+    expect(shop.pods.data).toMatchObject({ total: rows('pods?namespace=shop').length, wrong: [{ count: 3, word: 'CrashLoopBackOff' }] });
+    expect(ask(`${api}/figures?kind=pods&kind=services`).data.kinds.services.data.total).toBe(rows('services').length);
+    expect(ask(`${api}/groups/cluster`).state).toBe('absent');
+  });
   it('the overview and the menu lead somewhere', () => {
     expect([...hrefs(data), ...hrefs(ask(`${api}/nav`))].map(dead).filter(Boolean)).toEqual([]);
   });
