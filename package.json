@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:release": "node scripts/check-release.mjs",
+    "build:demo": "bash scripts/demo/build.sh",
     "sync": "astro sync",
     "lint:commits": "commitlint --from origin/main --to HEAD --verbose"
   },
