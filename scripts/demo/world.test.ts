@@ -24,6 +24,7 @@ function dead(href: string): string | undefined {
   const [path = '', query = ''] = href.split('?');
   const [, , , kind = '', ...where] = path.split('/');
   if (kind === 'x') return undefined;
+  if (kind === '') return href === `/c/${CLUSTER}` && ask(`${api}/overview`)?.state === 'ok' ? undefined : href;
   const got = ask(kind === 'helm' ? `${api}/helm` : `${api}/r/${[kind, ...where].join('/')}${query === '' ? '' : `?${query}`}`);
   if (got?.state !== 'ok') return href;
   return where.length === 0 && kind !== 'helm' && got.data.rows.length === 0 ? `${href} (empty)` : undefined;
