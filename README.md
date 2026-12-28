@@ -106,6 +106,8 @@ The demo is a build of the console: AGPL-3.0-only, with `LICENSE.txt` and
 `THIRD_PARTY_NOTICES.txt` beside it. Its badge links to them, to `scripts/demo/`
 and to the console's source at that tag.
 
+`scripts/demo/LICENSE` (AGPL-3.0) covers the demo only, not the rest of this site.
+
 ## Links and the base path
 
 The site is served from the root of a domain. Astro rewrites neither `href` in
