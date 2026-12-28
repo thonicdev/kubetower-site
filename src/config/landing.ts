@@ -151,7 +151,7 @@ export const mosaicTitle = 'The whole cluster, one window';
 /** The capture under the hero. */
 export const consoleShot = {
   image: overview,
-  alt: 'A cluster overview: a node under memory pressure named first, CPU, memory and pods as rings, usage over time, and the workloads by phase.',
+  alt: 'A cluster's page: a node under memory pressure named first, CPU, memory and pods as rings with their last hours, the workloads by phase, then what is not in the state it should be in beside what restarts most.',
 } as const;
 
 /**
