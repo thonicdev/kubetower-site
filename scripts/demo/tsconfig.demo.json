@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "noEmit": true },
+  "include": [".", "../ui/src/**/*.d.ts", "../app/**/*.d.ts"],
+  "exclude": ["*.config.ts"]
+}

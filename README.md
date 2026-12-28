@@ -12,6 +12,7 @@ npm run check    # astro check — types, and every component's props
 npm run build    # static output in dist/
 npm run preview  # serve dist/ exactly as it will be served
 npm run check:release  # is the site behind the console's newest release?
+npm run build:demo -- <console clone> <tag>  # rebuild the live demo
 ```
 
 Node 22.22 or newer.
@@ -61,10 +62,49 @@ When the console releases:
    thonicdev/kubetower, `deviceScaleFactor: 2`) into
    `src/assets/extras/<id>.png`;
 3. for a new extra, add one entry to `src/config/extras.ts` and its page to
-   `src/config/extra-pages.ts`; the build fails without the page.
+   `src/config/extra-pages.ts`; the build fails without the page;
+4. rebuild the live demo from that tag (below).
 
 The download page is built with the files of `release.version`, then asks GitHub
 for the newest release, its files and their sizes in the visitor's browser.
+
+## The live demo
+
+`public/demo/` is the real console, built from a release's tag, on an invented
+cluster. It is read-only, answers every read inside the page and sends no
+request anywhere: its Content-Security-Policy refuses them. It is built, never
+edited by hand. Its sources are in `scripts/demo/`.
+
+```bash
+git -C ../kubetower fetch --tags
+npm run build:demo -- ../kubetower 0.11.1
+```
+
+The command builds a throwaway copy of the tag, runs the consistency tests of the
+invented cluster, writes `public/demo/` and refuses a private address or a home
+path in it. It needs Node, Python 3 and git, and installs the console's own
+packages in that copy. The result is 63 files, 2.9 MB, about 1 MB more in the
+repository at each rebuild. Then, in a browser, with Playwright installed somewhere:
+
+```bash
+npm run build && npm run preview &
+export PLAYWRIGHT=<a file beside node_modules/@playwright/test>
+node scripts/demo/act.mjs http://localhost:4321/demo/                  # uses it
+BROWSER=firefox node scripts/demo/act.mjs http://localhost:4321/demo/
+node scripts/demo/walk.mjs http://localhost:4321/demo/ /tmp/demo-shots # opens its pages at 390 and 1280 px
+```
+
+Both fail on a read the demo has no answer for, which is what a new release
+usually brings: the answer goes in `scripts/demo/`, drawn from `world.ts`, so
+that every page tells the same story. All the data is invented; nothing is
+recorded from a cluster.
+
+Its addresses follow a `#`, and its files are relative, so it works under any
+base path and a deep address can be reloaded.
+
+The demo is a build of the console: AGPL-3.0-only, with `LICENSE.txt` and
+`THIRD_PARTY_NOTICES.txt` beside it. Its badge links to them, to `scripts/demo/`
+and to the console's source at that tag.
 
 ## Links and the base path
 

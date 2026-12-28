@@ -35,8 +35,8 @@ export const hero = {
   titleLead: ['The free', 'Kubernetes console.'],
   titleAccent: 'A Lens alternative.',
   lede: 'Every cluster in your kubeconfig, in one window.',
-  /** The live demo's address. The hero's "Try the live demo" button exists once this is set. */
-  demoUrl: 'https://schmitech.fr/kubetower/',
+  /** The live demo, served by this site from public/demo. The hero's "Try the live demo" button exists once this is set. */
+  demoUrl: '/demo/',
   /** The line under the buttons: the facts a visitor checks first. */
   facts: ['Free', project.license, 'No account', 'No telemetry'],
 } as const;
