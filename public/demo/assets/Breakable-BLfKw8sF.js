@@ -1,1 +1,0 @@
-import{Mo as e,Po as t,jo as n}from"./index-B2bC-R-I.js";var r=t(e(),1),i=n();function a({text:e}){return e.split(/(?<=[:=@])|(?<=[/.])(?=\p{L})/u).map((e,t)=>i.jsxs(r.Fragment,{children:[t===0?null:i.jsx(`wbr`,{className:`sm:hidden`}),e]},t))}export{a as t};
