@@ -68,14 +68,14 @@ const pages: Record<string, ExtraPage> = {
         line: 'What needs attention in each project.',
         image: shot('argocd/projects'),
         alt: 'Three Argo CD projects, one line each, with their applications and how many to look at.',
-        crop: { zoom: 210, y: 52 },
+        crop: { zoom: 210, y: 51.5 },
       },
       {
         title: 'Flux too',
         line: 'Kustomizations and HelmReleases.',
         image: shot('argocd/flux'),
         alt: 'Three Flux objects with their readiness, reason and revision, one of them stalled.',
-        crop: { zoom: 200, y: 13 },
+        crop: { zoom: 200, y: 12 },
       },
     ],
     rights: [
@@ -170,7 +170,7 @@ const pages: Record<string, ExtraPage> = {
         line: 'Type, expiry and memory of each.',
         image: shot('redis/instance'),
         alt: 'The keys of one instance grouped by prefix, with the type, the expiry and the memory of each.',
-        crop: { zoom: 245, y: 20 },
+        crop: { zoom: 245, y: 20.5 },
       },
       {
         title: 'Values, by type',
@@ -300,7 +300,7 @@ const pages: Record<string, ExtraPage> = {
         line: 'Rollouts, edits and nodes, on one timeline.',
         image: extraCapture('events'),
         alt: 'A one-hour timeline: the warnings as bars, then node events and changes above the warnings of each workload.',
-        crop: { zoom: 190, x: 47, y: 52 },
+        crop: { zoom: 190, x: 47, y: 52.5 },
       },
       {
         title: 'On the pod itself',
@@ -448,7 +448,7 @@ const pages: Record<string, ExtraPage> = {
         line: 'Each rule that applies to it.',
         image: shot('netinspect/pod'),
         alt: 'A pod with what may reach it and what it may reach, and the policy behind each edge.',
-        crop: { zoom: 180, y: 5 },
+        crop: { zoom: 180, y: 6 },
       },
       {
         title: 'Would it connect?',
@@ -523,7 +523,7 @@ const pages: Record<string, ExtraPage> = {
         line: 'Queries and SERVFAIL, as columns.',
         image: shot('dns/column'),
         alt: 'The Pods list, with queries per second and the share of SERVFAIL on the CoreDNS pods.',
-        crop: { zoom: 250, x: 60, y: 10 },
+        crop: { zoom: 250, x: 60, y: 11 },
       },
     ],
     rights: [
@@ -586,7 +586,7 @@ const pages: Record<string, ExtraPage> = {
         line: 'Kyverno, Gatekeeper and policy reports.',
         image: shot('security/policies'),
         alt: 'Policy results by namespace, then each policy with its engine, its mode and its failures.',
-        crop: { zoom: 165, y: 10 },
+        crop: { zoom: 165, y: 16.5 },
       },
       {
         title: 'Compliance',
@@ -683,6 +683,7 @@ const pages: Record<string, ExtraPage> = {
           { verb: 'patch', resources: ['deployments', 'statefulsets', 'daemonsets', 'replicasets'], group: 'apps' },
           { verb: 'get', resources: ['cronjobs'], group: 'batch' },
           { verb: 'patch', resources: ['cronjobs'], group: 'batch' },
+          { verb: 'list', resources: ['limitranges'] },
         ],
       },
       {

@@ -1,0 +1,1 @@
+import{Go as e,Wo as t,qo as n}from"./index-Dm5jVDab.js";var r=n(e(),1),i=t();function a({text:e}){return e.split(/(?<=[:=@])|(?<=[/.])(?=\p{L})/u).map((e,t)=>i.jsxs(r.Fragment,{children:[t===0?null:i.jsx(`wbr`,{className:`sm:hidden`}),e]},t))}export{a as t};

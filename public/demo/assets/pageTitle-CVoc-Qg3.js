@@ -1,0 +1,1 @@
+var e=`min-w-0 text-xl font-medium wrap-anywhere text-fg`;export{e as t};

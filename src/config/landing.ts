@@ -79,6 +79,13 @@ export const whatsNew = {
   title: "What's new",
   releases: [
     {
+      version: '0.13.0',
+      date: '2026-12-29',
+      icon: 'lucide:sliders-horizontal',
+      title: 'One look on every page, and Settings in five tabs',
+      points: ['Settings has a tab for the clusters', 'The archive asks before it deletes days'],
+    },
+    {
       version: '0.12.0',
       date: '2026-12-29',
       icon: 'lucide:panels-top-left',
@@ -91,13 +98,6 @@ export const whatsNew = {
       icon: 'lucide:layout-grid',
       title: 'Smaller tiles, and the capacity first',
       points: ['Extras, Postgres and Kafka', 'Five screens now fit the window'],
-    },
-    {
-      version: '0.11.0',
-      date: '2026-12-27',
-      icon: 'lucide:layout-dashboard',
-      title: 'What needs a look comes first',
-      points: ['Kafka, Postgres and events redrawn', 'Find an object by its name'],
     },
   ],
   changelog: `${project.repoUrl}/blob/${release.version}/CHANGELOG.md`,

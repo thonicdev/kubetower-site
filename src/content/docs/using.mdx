@@ -4,6 +4,10 @@ description: Clusters, lists, details, logs, shells and port-forwards, in a few 
 order: 3
 ---
 
+import settingsClusters from '~/assets/screenshots/settings-clusters.png';
+import Capture from '~/components/ui/Capture.astro';
+import Zoom from '~/components/ui/Zoom.astro';
+
 ## The layout
 
 | Area | What it is |
@@ -105,5 +109,22 @@ By default it can only **read**: commands that change the cluster are blocked.
 
 ## Settings
 
-**Settings** shows the version, your kubeconfig, and what the archive keeps. You
-can also change the node shell image there.
+| Tab | What is there |
+| --- | --- |
+| General | What the archive keeps, the MCP server, the node shell image, your columns |
+| Clusters | Every context of your kubeconfig, its metrics, and a switch for the rail |
+| Extra | The extras, on or off, and their own settings |
+| Audit | Who did what, on which cluster, from which tool |
+| About | The version, the update, and the links |
+
+<div data-gallery>
+  <Capture
+    image={settingsClusters}
+    alt="The Clusters tab of Settings: eight contexts, each with its state, what answers for its metrics, its file, its server and a switch for the rail."
+    crop={{ zoom: 230, wide: 100 }}
+    sizes="(min-width: 640px) 768px, 230vw"
+    class="rounded-xl border border-outline-variant sm:max-lg:[&_img]:w-full!"
+  />
+</div>
+
+<Zoom />
