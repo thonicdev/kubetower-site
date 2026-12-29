@@ -5,5 +5,5 @@
  * asks GitHub for the newest release in the visitor's browser.
  */
 export const release = {
-  version: '0.11.1',
+  version: '0.12.0',
 } as const;

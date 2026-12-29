@@ -42,7 +42,7 @@ export const extras: Extra[] = [
     icon: 'lucide:git-branch',
     name: 'Argo CD and Flux',
     line: 'Sync, health and history of every application.',
-    alt: 'Argo CD applications counted by sync state, health and project, the two that need attention first.',
+    alt: 'Argo CD applications, each drawn as Git joined to its cluster or cut from it, the ones in trouble first.',
   },
   {
     id: 'cnpg',
@@ -50,7 +50,7 @@ export const extras: Extra[] = [
     icon: 'lucide:database',
     name: 'Postgres (CNPG)',
     line: 'Primary, replicas, failovers and backups.',
-    alt: 'Nine CloudNativePG clusters as cards, each with its instances ready, its replicas, its last backup and its certificates.',
+    alt: 'Nine CloudNativePG clusters, each drawn with one plate per instance, the ones in trouble first, with its last backup.',
   },
   {
     id: 'redis',
@@ -58,7 +58,7 @@ export const extras: Extra[] = [
     icon: 'lucide:key-round',
     name: 'Redis viewer',
     line: 'Keys, values and memory, read-only.',
-    alt: 'Nine Redis and Valkey deployments as cards, one degraded and one down, each with its version and replicas.',
+    alt: 'Nine Redis and Valkey deployments, each drawn as its memory modules, the one down and the one degraded first.',
   },
   {
     id: 'kafka',
@@ -66,7 +66,7 @@ export const extras: Extra[] = [
     icon: 'lucide:messages-square',
     name: 'Kafka Explorer',
     line: 'Topics, consumer lag and messages, read-only.',
-    alt: 'Four Kafka clusters as cards, one not ready and one paused, each with its version, brokers, controllers and listeners.',
+    alt: 'Four Kafka clusters, each drawn with one plate per broker, the one not ready first, one paused, with their versions.',
   },
   {
     id: 'storage',
@@ -74,7 +74,7 @@ export const extras: Extra[] = [
     icon: 'lucide:hard-drive',
     name: 'Storage Inspector',
     line: 'Orphan volumes, full claims, last snapshot.',
-    alt: 'Volume claims with how full each is, its class, what mounts it and its last snapshot.',
+    alt: 'Volume claims, each a disk filled to its share, with its state, what mounts it, its class and its last snapshot.',
   },
   {
     id: 'events',
@@ -90,7 +90,7 @@ export const extras: Extra[] = [
     icon: 'lucide:hourglass',
     name: 'Pod Debugging',
     line: 'Why a pod waits, and the closest node.',
-    alt: 'Twenty pending pods with the reason each waits and its closest node, beside the room left on every node.',
+    alt: 'Twenty pending pods, each beside the nodes that refused it, with the reason it waits and its closest node.',
   },
   {
     id: 'runtime',
@@ -122,7 +122,7 @@ export const extras: Extra[] = [
     icon: 'lucide:badge-check',
     name: 'Cert Manager',
     line: 'What expires soon, failing orders, broken issuers.',
-    alt: 'Certificates on a 90-day strip, then listed with the days each has left, the expired one first.',
+    alt: 'Certificates on a 90-day strip, then listed as seals that empty with their days, the expired one first.',
   },
   {
     id: 'security',
@@ -146,7 +146,7 @@ export const extras: Extra[] = [
     icon: 'lucide:calendar-clock',
     name: 'KubeCron',
     line: 'Does each CronJob run when it should?',
-    alt: 'A year of CronJob runs as a heatmap, then each CronJob with its schedule, its next run and its failures.',
+    alt: 'A year of CronJob runs as a heatmap, then each CronJob as a clock, with its schedule, its next run and its failures.',
   },
 ];
 
