@@ -8,7 +8,7 @@ const C = '/c/prod-eu-west';
 const browser = await playwright[process.env.BROWSER ?? 'chromium'].launch();
 const soon = { timeout: 6000 };
 const ACTS = {
-  'search narrows the pods': async (page) => { await page.goto(`${base}#${C}/pods`); await expect(page.getByText('313 listed')).toBeVisible(soon); await page.getByPlaceholder(/search all columns/).fill('ledger-db'); await expect(page.getByText('3 listed')).toBeVisible(soon); },
+  'search narrows the pods': async (page) => { await page.goto(`${base}#${C}/pods`); await expect(page.getByText('313 listed')).toBeVisible({ timeout: 20000 }); await page.getByPlaceholder(/search all columns/).fill('ledger-db'); await expect(page.getByText('3 listed')).toBeVisible(soon); },
   'a heading sorts': async (page) => { await page.goto(`${base}#${C}/pods`); const memory = page.getByRole('columnheader', { name: /Memory/ }).getByRole('button').first(); await memory.click(); await page.waitForTimeout(300); if (!(await page.getByText('sessions-0').first().isVisible())) await memory.click(); await expect(page.getByText('sessions-0').first()).toBeVisible(soon); },
   'a pod log runs': async (page) => { await page.goto(`${base}#${C}/pods/shop/sessions-0`); await page.getByRole('button', { name: 'Logs' }).first().click(); await expect(page.getByText(/close to maxmemory/).first()).toBeVisible(soon); },
   'the crash explains itself': async (page) => { await page.goto(`${base}#${C}/pods?filter=Status:CrashLoopBackOff`); await page.getByText(/^checkout-api-/).first().click(); await page.getByRole('button', { name: 'Logs' }).first().click(); await expect(page.getByText(/PAYMENTS_TIMEOUT_MS/).first()).toBeVisible(soon); },

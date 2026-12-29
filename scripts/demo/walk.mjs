@@ -10,7 +10,7 @@ const C = '/c/prod-eu-west';
 const SEEN = { overview: C, pods: `${C}/pods`, crash: `${C}/pods?filter=Status:CrashLoopBackOff`, checkout: `${C}/deployments/shop/checkout-api`, sessions: `${C}/pods/shop/sessions-0`, config: `${C}/configmaps/shop/checkout-api-config`,
   secret: `${C}/secrets/shop/checkout-api-env`, nodes: `${C}/nodes`, events: `${C}/events`, helm: `${C}/helm`, release: `${C}/helm/ingress-nginx/ingress-nginx`, argocd: `${C}/x/argocd`, application: `${C}/x/argocd/applications/argocd/checkout-api`, cnpg: `${C}/x/cnpg`,
   ledger: `${C}/x/cnpg/clusters/payments/ledger-db`, table: `/w${C}/x/cnpg/clusters/shop/orders-db/table?db=orders&schema=public&table=orders`, redis: `${C}/x/redis`, redisone: `${C}/x/redis/shop/sessions/6379`, kafka: `${C}/x/kafka`, kafkaone: `${C}/x/kafka/clusters/kafka/events`, groups: `${C}/x/kafka/clusters/kafka/events?tab=groups`, acls: `${C}/x/kafka/clusters/kafka/events?tab=acls`,
-  topic: `${C}/x/kafka/clusters/kafka/events/topics/order.placed`, group: `${C}/x/kafka/clusters/analytics/clickstream/group?id=daily-rollup`, settings: '/settings', extras: '/settings/extra', infos: '/settings/infos', found: `${C}/pods?search=checkout`, volumes: `${C}/persistentvolumeclaims` };
+  topic: `${C}/x/kafka/clusters/kafka/events/topics/order.placed`, group: `${C}/x/kafka/clusters/analytics/clickstream/group?id=daily-rollup`, settings: '/settings', extras: '/settings/extra', clusterlist: '/settings/clusters', audit: '/settings/audit', about: '/settings/about', found: `${C}/pods?search=checkout`, volumes: `${C}/persistentvolumeclaims` };
 const browser = await playwright[process.env.BROWSER ?? 'chromium'].launch();
 const faults = new Set();
 const queue = Object.values(SEEN);
