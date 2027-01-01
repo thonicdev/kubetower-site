@@ -83,7 +83,7 @@ export const whatsNew = {
       date: '2027-01-01',
       icon: 'lucide:smartphone',
       title: 'KubeTower starts with no kubeconfig, and more pages fit a phone',
-      points: ['A pending pod says whether a node is coming', 'Four extras are lists on a phone'],
+      points: ['A pending pod says whether a node is coming', 'The lists of four extras fit a phone'],
     },
     {
       version: '0.13.0',
