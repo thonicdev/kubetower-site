@@ -1,0 +1,1 @@
+import{Ko as e,Yo as t,qo as n}from"./index-CIxRu7Ce.js";var r=t(n(),1),i=e();function a({text:e}){return e.split(/(?<=[:=@])|(?<=[/.])(?=\p{L})/u).map((e,t)=>i.jsxs(r.Fragment,{children:[t===0?null:i.jsx(`wbr`,{className:`sm:hidden`}),e]},t))}export{a as t};

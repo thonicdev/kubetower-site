@@ -77,13 +77,13 @@ edited by hand. Its sources are in `scripts/demo/`.
 
 ```bash
 git -C ../kubetower fetch --tags
-npm run build:demo -- ../kubetower 0.13.0
+npm run build:demo -- ../kubetower 0.14.0
 ```
 
 The command builds a throwaway copy of the tag, runs the consistency tests of the
 invented cluster, writes `public/demo/` and refuses a private address or a home
 path in it. It needs Node, Python 3 and git, and installs the console's own
-packages in that copy. The result is 78 files, 3.0 MB, about 1 MB more in the
+packages in that copy. The result is 79 files, 3.1 MB, about 1 MB more in the
 repository at each rebuild. Then, in a browser, with Playwright installed somewhere:
 
 ```bash

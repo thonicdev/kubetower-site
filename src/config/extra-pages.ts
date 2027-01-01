@@ -331,24 +331,24 @@ const pages: Record<string, ExtraPage> = {
     points: [
       {
         title: 'Why it waits',
-        line: 'The scheduler’s reasons, node by node.',
+        line: 'The scheduler’s reasons, and whether a node is coming.',
         image: shot('pending/pod'),
-        alt: 'A pod waiting for a node: the reasons as bars, and what it would take to start it.',
-        crop: { zoom: 160, y: 10 },
+        alt: 'A pod waiting for a node: the reasons as bars, why no node is coming, and what it would take to start it.',
+        crop: { zoom: 160, y: 9 },
       },
       {
         title: 'Node fit',
         line: 'Every check, for every node.',
         image: shot('pending/pod'),
         alt: 'A table of nodes against checks, each passed or failed.',
-        crop: { zoom: 200, y: 47 },
+        crop: { zoom: 200, y: 51.5 },
       },
       {
         title: 'Room left',
         line: 'CPU and memory on the closest nodes.',
         image: shot('pending/pod'),
         alt: 'The closest nodes with their CPU and memory requested, and what the pod would add.',
-        crop: { zoom: 200, x: 50, y: 47 },
+        crop: { zoom: 200, x: 50, y: 51.5 },
       },
     ],
     rights: [
@@ -359,6 +359,13 @@ const pages: Record<string, ExtraPage> = {
         use: 'Node checks',
         rights: [
           { verb: 'list', resources: ['nodes', 'namespaces'] },
+        ],
+      },
+      {
+        use: 'Autoscaler',
+        rights: [
+          { verb: 'list', resources: ['configmaps'] },
+          { verb: 'list', resources: ['nodepools'], group: 'karpenter.sh' },
         ],
       },
       {
