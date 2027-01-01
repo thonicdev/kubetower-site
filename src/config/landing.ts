@@ -79,6 +79,13 @@ export const whatsNew = {
   title: "What's new",
   releases: [
     {
+      version: '0.14.0',
+      date: '2027-01-01',
+      icon: 'lucide:smartphone',
+      title: 'KubeTower starts with no kubeconfig, and more pages fit a phone',
+      points: ['A pending pod says whether a node is coming', 'Four extras are lists on a phone'],
+    },
+    {
       version: '0.13.0',
       date: '2026-12-29',
       icon: 'lucide:sliders-horizontal',
@@ -91,13 +98,6 @@ export const whatsNew = {
       icon: 'lucide:panels-top-left',
       title: 'A page for each heading of the menu',
       points: ['Seven extras drawn anew', 'KubeAdjust applies a suggestion'],
-    },
-    {
-      version: '0.11.1',
-      date: '2026-12-28',
-      icon: 'lucide:layout-grid',
-      title: 'Smaller tiles, and the capacity first',
-      points: ['Extras, Postgres and Kafka', 'Five screens now fit the window'],
     },
   ],
   changelog: `${project.repoUrl}/blob/${release.version}/CHANGELOG.md`,

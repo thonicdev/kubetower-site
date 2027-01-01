@@ -89,7 +89,7 @@ export const extras: Extra[] = [
     group: 'diagnostics',
     icon: 'lucide:hourglass',
     name: 'Pod Debugging',
-    line: 'Why a pod waits, and the closest node.',
+    line: 'Why a pod waits, and whether a node is coming.',
     alt: 'Twenty pending pods, each beside the nodes that refused it, with the reason it waits and its closest node.',
   },
   {
